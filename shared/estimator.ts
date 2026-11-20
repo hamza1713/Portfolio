@@ -13,6 +13,7 @@ export type ModelConfig = {
   inputPerMillion: number; // in USD
   outputPerMillion: number; // in USD
   avgTtftMs: number; // Time to first token
+  tokensPerSecond: number;
 };
 
 export const MODELS: Record<ModelKey, ModelConfig> = {
@@ -20,9 +21,10 @@ export const MODELS: Record<ModelKey, ModelConfig> = {
     id: "gemini-flash",
     name: "Gemini 2.5 Flash",
     provider: "Google",
-    inputPerMillion: 0.075,
-    outputPerMillion: 0.3,
+    inputPerMillion: 0.15,
+    outputPerMillion: 0.6,
     avgTtftMs: 320,
+    tokensPerSecond: 140,
   },
   "gpt-4o-mini": {
     id: "gpt-4o-mini",
@@ -31,22 +33,25 @@ export const MODELS: Record<ModelKey, ModelConfig> = {
     inputPerMillion: 0.15,
     outputPerMillion: 0.6,
     avgTtftMs: 420,
+    tokensPerSecond: 110,
   },
   "claude-sonnet": {
     id: "claude-sonnet",
-    name: "Claude 3.5 Sonnet",
+    name: "Claude 3.7 Sonnet",
     provider: "Anthropic",
     inputPerMillion: 3.0,
     outputPerMillion: 15.0,
-    avgTtftMs: 780,
+    avgTtftMs: 760,
+    tokensPerSecond: 85,
   },
   "gemini-pro": {
     id: "gemini-pro",
-    name: "Gemini 1.5 Pro",
+    name: "Gemini 2.5 Pro",
     provider: "Google",
     inputPerMillion: 1.25,
-    outputPerMillion: 5.0,
-    avgTtftMs: 890,
+    outputPerMillion: 10.0,
+    avgTtftMs: 850,
+    tokensPerSecond: 95,
   },
 };
 
@@ -64,8 +69,9 @@ export type ArchitectureConfig = {
 export const ARCHITECTURES: Record<ArchitectureKey, ArchitectureConfig> = {
   rag: {
     id: "rag",
-    title: "Enterprise RAG + RBAC",
-    description: "Hybrid vector search, role boundary enforcement, and grounded synthesis.",
+    title: "Enterprise RAG + 3-Layer RBAC",
+    description:
+      "Hybrid ChromaDB + FTS5 BM25 retrieval, pre-LLM role guard, and grounded synthesis.",
     avgContextTokens: 3200,
     avgOutputTokens: 380,
     retrievalLatencyMs: 140,
@@ -74,8 +80,9 @@ export const ARCHITECTURES: Record<ArchitectureKey, ArchitectureConfig> = {
   },
   "multi-agent": {
     id: "multi-agent",
-    title: "Multi-Agent Code Review Crew",
-    description: "Deterministic AST scanner, specialist review agents, and test harness.",
+    title: "Deterministic + Multi-Agent Code Review",
+    description:
+      "Zero-cost AST/SAST pre-scan, Tree-Sitter call graph context, and bounded review crew.",
     avgContextTokens: 7500,
     avgOutputTokens: 1600,
     retrievalLatencyMs: 60,
@@ -84,8 +91,9 @@ export const ARCHITECTURES: Record<ArchitectureKey, ArchitectureConfig> = {
   },
   "fact-check": {
     id: "fact-check",
-    title: "Fact Verification & Decomposition",
-    description: "Claim isolation, live source checking, and confidence scoring.",
+    title: "Claim Verification & Search Grounding",
+    description:
+      "Atomic claim extraction, live Google Search grounding, and 3-tier failover.",
     avgContextTokens: 4800,
     avgOutputTokens: 550,
     retrievalLatencyMs: 280,
@@ -118,7 +126,9 @@ export type EstimatorResult = {
   };
 };
 
-export function calculateArchitectureROI(input: EstimatorInput): EstimatorResult {
+export function calculateArchitectureROI(
+  input: EstimatorInput
+): EstimatorResult {
   const arch = ARCHITECTURES[input.architecture];
   const model = MODELS[input.model];
 
@@ -135,7 +145,7 @@ export function calculateArchitectureROI(input: EstimatorInput): EstimatorResult
     inputTokensMillion * model.inputPerMillion +
     outputTokensMillion * model.outputPerMillion;
 
-  // Cached requests incur negligible cost (~10% for embedding search / vector lookup)
+  // Cached requests bypass LLM generation and incur ~5% overhead for hash/embedding lookup.
   const effectiveCost =
     uncachedCost * (1 - cacheHitRatio) + uncachedCost * cacheHitRatio * 0.05;
 
@@ -145,9 +155,15 @@ export function calculateArchitectureROI(input: EstimatorInput): EstimatorResult
     (arch.docsCount / 10_000) * arch.storageMbPer10kDocs
   );
 
-  const generationMs = Math.round((arch.avgOutputTokens / 45) * 1000 * 0.08);
+  // Estimate streaming completion time from output token volume and throughput.
+  const generationMs = Math.round(
+    (arch.avgOutputTokens / model.tokensPerSecond) * 1000
+  );
   const p95LatencyMs = arch.retrievalLatencyMs + model.avgTtftMs + generationMs;
-  const cachedLatencyMs = Math.min(75, arch.retrievalLatencyMs * 0.35);
+  const cachedLatencyMs = Math.min(
+    48,
+    Math.max(14, Math.round(arch.retrievalLatencyMs * 0.14))
+  );
 
   return {
     monthlyQueries: queries,

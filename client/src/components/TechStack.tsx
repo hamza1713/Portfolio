@@ -3,12 +3,9 @@ import { Link } from "wouter";
 import {
   ArrowUpRight,
   Boxes,
-  CheckCircle,
   Cloud,
   Cpu,
   Database,
-  ExternalLink,
-  Layers,
   Search,
   Sparkles,
 } from "lucide-react";
@@ -16,7 +13,6 @@ import {
   TECH_CATEGORIES,
   TECH_STACK,
   type TechCategory,
-  type TechItem,
 } from "@shared/techStack";
 import { TechLogo } from "./TechLogos";
 
@@ -25,42 +21,53 @@ export function TechStack() {
   const [searchQuery, setSearchQuery] = useState("");
 
   const filteredTech = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
     return TECH_STACK.filter(item => {
       const matchesCategory =
         selectedCategory === "all" || item.category === selectedCategory;
       const matchesQuery =
-        searchQuery.trim() === "" ||
-        item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        item.role.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        item.description.toLowerCase().includes(searchQuery.toLowerCase());
+        q === "" ||
+        item.name.toLowerCase().includes(q) ||
+        item.role.toLowerCase().includes(q) ||
+        item.description.toLowerCase().includes(q);
       return matchesCategory && matchesQuery;
     });
   }, [selectedCategory, searchQuery]);
 
   return (
-    <section id="stack" className="section-wrap tech-stack-section">
+    <section
+      id="stack"
+      className="section-wrap deferred-section tech-stack-section scroll-mt-24 border-t border-white/10"
+    >
       <div className="section-heading">
         <p className="font-mono text-sm mb-3 flex items-center gap-2 select-none">
           <span className="text-neutral-500">[</span>
-          <span className="text-[#64D8C3] font-semibold">04</span>
+          <span className="text-[#64D8C3] font-semibold">05</span>
           <span className="text-neutral-500">//</span>
-          <span className="text-neutral-300 uppercase tracking-[0.25em]">stack</span>
+          <span className="text-neutral-300 uppercase tracking-[0.25em]">
+            verified stack
+          </span>
           <span className="text-neutral-500">]</span>
         </p>
-        <h2 className="font-display text-3xl md:text-4xl xl:text-[2.75rem] font-bold tracking-tight text-white max-w-3xl">
-          Engineered with robust,{" "}
+        <h2 className="font-display text-3xl md:text-4xl xl:text-[2.6rem] font-bold tracking-tight text-white max-w-3xl">
+          Tools proven directly inside{" "}
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#64D8C3] to-[#80E5D3]">
-            production-grade tools.
+            shipped repositories.
           </span>
         </h2>
         <p className="section-description max-w-2xl text-neutral-400">
-          A modern stack centered on multi-agent orchestration, dense vector retrieval, in-process analytical databases, and resilient cloud deployments.
+          Every framework, database, and security layer listed below maps to
+          real code in FinSight, AI Code Review Agent, Factscope AI, or ATS AI
+          Lab — zero resume filler.
         </p>
       </div>
 
       <div className="tech-controls">
-        {/* Category Tabs */}
-        <div className="tech-categories" role="tablist" aria-label="Technology categories">
+        <div
+          className="tech-categories"
+          role="tablist"
+          aria-label="Technology categories"
+        >
           {TECH_CATEGORIES.map(cat => {
             const isSelected = selectedCategory === cat.id;
             return (
@@ -72,23 +79,30 @@ export function TechStack() {
                 onClick={() => setSelectedCategory(cat.id)}
                 className={`tech-cat-btn ${isSelected ? "tech-cat-btn--active" : ""}`}
               >
-                {cat.id === "ai-agents" && <Sparkles size={14} />}
-                {cat.id === "data-retrieval" && <Database size={14} />}
-                {cat.id === "frameworks" && <Cpu size={14} />}
-                {cat.id === "cloud-devops" && <Cloud size={14} />}
-                {cat.id === "all" && <Boxes size={14} />}
+                {cat.id === "ai-agents" && (
+                  <Sparkles size={14} aria-hidden="true" />
+                )}
+                {cat.id === "data-retrieval" && (
+                  <Database size={14} aria-hidden="true" />
+                )}
+                {cat.id === "frameworks" && (
+                  <Cpu size={14} aria-hidden="true" />
+                )}
+                {cat.id === "cloud-devops" && (
+                  <Cloud size={14} aria-hidden="true" />
+                )}
+                {cat.id === "all" && <Boxes size={14} aria-hidden="true" />}
                 <span>{cat.label}</span>
               </button>
             );
           })}
         </div>
 
-        {/* Quick Search Input */}
         <div className="tech-search-wrap">
-          <Search size={15} className="tech-search-icon" />
+          <Search size={15} className="tech-search-icon" aria-hidden="true" />
           <input
             type="text"
-            placeholder="Filter tools (e.g. Docker, Gemini, MCP, SQL)..."
+            placeholder="Filter verified tools (e.g. DuckDB, MCP, Redis)..."
             value={searchQuery}
             onChange={e => setSearchQuery(e.target.value)}
             className="tech-search-input"
@@ -107,7 +121,6 @@ export function TechStack() {
         </div>
       </div>
 
-      {/* Grid of Interactive Tech Cards */}
       {filteredTech.length === 0 ? (
         <div className="tech-empty-state">
           <p>No tools matched &ldquo;{searchQuery}&rdquo; in this category.</p>
@@ -123,81 +136,50 @@ export function TechStack() {
           </button>
         </div>
       ) : (
-        <div className="tech-grid">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mt-6">
           {filteredTech.map(tech => (
             <article
               key={tech.id}
-              className="tech-card"
-              style={
-                {
-                  "--brand-color": tech.brandColor,
-                } as React.CSSProperties
-              }
+              className="rounded-2xl border border-white/10 bg-[#0c1220] p-4 flex flex-col justify-between gap-3 hover:border-[#64D8C3]/45 transition-colors"
             >
-              <div className="tech-card-top">
-                <div className="tech-logo-wrap">
-                  <TechLogo id={tech.id} size={32} />
-                </div>
-                <div className="tech-card-header">
-                  <div className="tech-name-row">
-                    <h3 className="tech-name">{tech.name}</h3>
-                    <span className={`tech-badge tech-badge--${tech.experienceLevel.toLowerCase()}`}>
-                      {tech.experienceLevel}
+              <div>
+                <div className="flex items-center gap-3 mb-2.5">
+                  <div className="w-9 h-9 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center shrink-0">
+                    <TechLogo id={tech.id} size={22} />
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="font-display text-sm font-bold text-white leading-tight truncate">
+                      {tech.name}
+                    </h3>
+                    <span className="font-mono text-[10px] text-[#64D8C3] block mt-0.5 truncate">
+                      {tech.role}
                     </span>
                   </div>
-                  <span className="tech-cat-label">{tech.categoryLabel}</span>
                 </div>
-              </div>
 
-              <div className="tech-role-pill">
-                <CheckCircle size={13} className="text-primary" />
-                <span>{tech.role}</span>
+                <p className="text-xs text-neutral-400 leading-relaxed m-0">
+                  {tech.description}
+                </p>
               </div>
-
-              <p className="tech-description">{tech.description}</p>
 
               {tech.projects && tech.projects.length > 0 && (
-                <div className="tech-projects">
-                  <span className="tech-projects-label">Used in:</span>
-                  <div className="tech-projects-links">
-                    {tech.projects.map(p => (
-                      <Link key={p.slug} href={`/projects/${p.slug}`} className="tech-project-link">
-                        <span>{p.name}</span>
-                        <ArrowUpRight size={11} />
-                      </Link>
-                    ))}
-                  </div>
+                <div className="pt-2.5 border-t border-white/10 flex flex-wrap gap-1.5">
+                  {tech.projects.map(p => (
+                    <Link
+                      key={p.slug}
+                      href={`/projects/${p.slug}`}
+                      className="inline-flex items-center gap-0.5 font-mono text-[10px] text-neutral-300 hover:text-[#64D8C3] bg-white/[0.03] border border-white/10 px-2 py-0.5 rounded-full transition-colors"
+                    >
+                      <span>{p.name}</span>
+                      <ArrowUpRight size={10} aria-hidden="true" />
+                    </Link>
+                  ))}
                 </div>
               )}
             </article>
           ))}
         </div>
       )}
-
-      {/* Capabilities & Cloud Summary Footer */}
-      <div className="tech-summary-banner">
-        <div className="summary-item">
-          <Layers size={18} className="text-primary" />
-          <div>
-            <strong>100% End-to-End Type Safety</strong>
-            <p>Pydantic v2 schemas on Python backends, Zod contracts on TypeScript frontends.</p>
-          </div>
-        </div>
-        <div className="summary-item">
-          <Cloud size={18} className="text-primary" />
-          <div>
-            <strong>Cloud Agnostic & Containerized</strong>
-            <p>Reproducible Docker builds ready for AWS S3/ECS, Google Cloud Run, or Vercel.</p>
-          </div>
-        </div>
-        <div className="summary-item">
-          <Boxes size={18} className="text-primary" />
-          <div>
-            <strong>Grounded & Evaluation-Backed</strong>
-            <p>Every LLM feature verified through RAGAS, deterministic scanners, and sandbox tests.</p>
-          </div>
-        </div>
-      </div>
     </section>
   );
 }

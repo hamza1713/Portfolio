@@ -26,21 +26,22 @@ export const projectInquiryInput = z.object({
   email: z.string().trim().email().max(320),
   company: z.string().trim().max(160),
   projectType: z.enum([
+    "Full-time GenAI / AI Systems role",
     "RAG knowledge system",
     "AI agent / workflow",
     "LLM reliability audit",
     "Other AI product work",
   ]),
   budget: z.enum([
-    "Not sure yet",
-    "Under $500",
-    "$500 – $1,500",
+    "Full-time role / Hiring",
+    "Scope-based / Discuss",
     "$1,500 – $5,000",
-    "$5,000+",
+    "$5,000 – $15,000",
+    "$15,000+",
   ]),
   timeline: z.enum([
     "Exploring options",
-    "ASAP · 1–2 weeks",
+    "Immediate / 1–2 weeks",
     "This month",
     "1–3 months",
     "Flexible / ongoing",
@@ -269,8 +270,8 @@ export const appRouter = router({
         }
         try {
           await notifyOwner({
-            title: `New project inquiry: ${input.projectType}`,
-            content: `${input.name} (${input.email})\nBudget: ${input.budget}\nTimeline: ${input.timeline}\n\n${input.details}`,
+            title: `New inquiry: ${input.projectType}`,
+            content: `${input.name} (${input.email})\nBudget / Scope: ${input.budget}\nTimeline: ${input.timeline}\n\n${input.details}`,
           });
         } catch (notifyError) {
           logger.warn(

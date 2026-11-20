@@ -2,68 +2,98 @@ import { useEffect, useId, useState, type FormEvent } from "react";
 import { useLocation } from "wouter";
 import { LoaderCircle, Send } from "lucide-react";
 import { trpc } from "@/lib/trpc";
-import { profile, type ProjectType } from "@shared/portfolio";
+import {
+  BUDGET_TIERS,
+  PROJECT_TYPES,
+  TIMELINE_OPTIONS,
+  profile,
+  type BudgetTier,
+  type ProjectType,
+  type TimelineOption,
+} from "@shared/portfolio";
 import { CalendlyBookingPanel } from "./CalendlyBookingPanel";
-const initialValues = {
+
+type Values = {
+  name: string;
+  email: string;
+  company: string;
+  projectType: ProjectType;
+  budget: BudgetTier;
+  timeline: TimelineOption;
+  details: string;
+};
+
+const initialValues: Values = {
   name: "",
   email: "",
   company: "",
-  projectType: "Other AI product work" as ProjectType,
-  budget: "Not sure yet" as const,
-  timeline: "Exploring options" as const,
+  projectType: "Full-time GenAI / AI Systems role",
+  budget: "Full-time role / Hiring",
+  timeline: "Exploring options",
   details: "",
 };
-type Values = Omit<typeof initialValues, "budget" | "timeline"> & {
-  budget:
-    | "Not sure yet"
-    | "Under $500"
-    | "$500 – $1,500"
-    | "$1,500 – $5,000"
-    | "$5,000+";
-  timeline:
-    | "Exploring options"
-    | "ASAP · 1–2 weeks"
-    | "This month"
-    | "1–3 months"
-    | "Flexible / ongoing";
-};
+
 export function ProjectInquiryForm({
-  projectType = "Other AI product work",
+  projectType = "Full-time GenAI / AI Systems role",
 }: {
   projectType?: ProjectType;
 }) {
   const [values, setValues] = useState<Values>({
     ...initialValues,
     projectType,
+    budget:
+      projectType === "Full-time GenAI / AI Systems role"
+        ? "Full-time role / Hiring"
+        : "Scope-based / Discuss",
   });
   const [startedAt] = useState(() => Date.now());
   const [website, setWebsite] = useState("");
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [, setLocation] = useLocation();
   const id = useId();
+
   const submit = trpc.projectInquiry.submit.useMutation({
     onSuccess: () => {
       setValues(initialValues);
       setLocation("/thank-you");
     },
   });
+
   useEffect(() => {
-    setValues(current => ({ ...current, projectType }));
-    if (projectType !== "Other AI product work") setDetailsOpen(true);
+    setValues(current => ({
+      ...current,
+      projectType,
+      budget:
+        projectType === "Full-time GenAI / AI Systems role"
+          ? "Full-time role / Hiring"
+          : current.budget === "Full-time role / Hiring"
+            ? "Scope-based / Discuss"
+            : current.budget,
+    }));
+    if (projectType !== "Full-time GenAI / AI Systems role") {
+      setDetailsOpen(true);
+    }
   }, [projectType]);
+
   const update = <K extends keyof Values>(field: K, value: Values[K]) =>
     setValues(current => ({ ...current, [field]: value }));
+
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!submit.isPending) submit.mutate({ ...values, website, startedAt });
   };
+
   return (
     <form className="inquiry-form" onSubmit={handleSubmit}>
       <div className="inquiry-form-heading">
-        <span className="eyebrow">Project inquiry</span>
-        <h3>A little context goes a long way.</h3>
-        <p>Share the goal and what needs to work.</p>
+        <span className="eyebrow">Role or project inquiry</span>
+        <h3>Share the role, problem, or system goal.</h3>
+        <p>
+          Whether you’re hiring a GenAI engineer or scoping a RAG/agent system,
+          a few lines of context helps me respond meaningfully.
+        </p>
       </div>
+
       <div className="inquiry-grid">
         <label htmlFor={`${id}-name`}>
           Your name
@@ -90,98 +120,92 @@ export function ProjectInquiryForm({
           />
         </label>
       </div>
+
       <label htmlFor={`${id}-brief`}>
-        What are you hoping to build?
+        What are you hiring for or hoping to build?
         <textarea
           id={`${id}-brief`}
           value={values.details}
           onChange={e => update("details", e.target.value)}
-          placeholder="The workflow, data sources, intended users, and the outcome you want…"
+          placeholder="Team / role scope, or the workflow, data sources, security boundaries, and target outcome…"
           minLength={20}
           maxLength={5000}
           rows={4}
           required
         />
       </label>
+
       <details
         open={detailsOpen}
         onToggle={e => setDetailsOpen(e.currentTarget.open)}
         className="inquiry-details"
       >
         <summary>
-          Add project details <span>optional</span>
+          Add role or project details <span>optional</span>
         </summary>
         <div className="inquiry-grid">
-          <label>
-            Company
+          <label htmlFor={`${id}-company`}>
+            Company / Team
             <input
+              id={`${id}-company`}
               value={values.company}
               onChange={e => update("company", e.target.value)}
               autoComplete="organization"
               maxLength={160}
             />
           </label>
-          <label>
-            Project type
+          <label htmlFor={`${id}-type`}>
+            Inquiry type
             <select
+              id={`${id}-type`}
               aria-label="Project type"
               value={values.projectType}
               onChange={e =>
                 update("projectType", e.target.value as ProjectType)
               }
             >
-              {[
-                "Other AI product work",
-                "RAG knowledge system",
-                "AI agent / workflow",
-                "LLM reliability audit",
-              ].map(item => (
-                <option key={item}>{item}</option>
+              {PROJECT_TYPES.map(item => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
               ))}
             </select>
           </label>
-          <label>
-            Estimated budget
+          <label htmlFor={`${id}-budget`}>
+            Engagement / Budget
             <select
+              id={`${id}-budget`}
               aria-label="Estimated budget"
               value={values.budget}
-              onChange={e =>
-                update("budget", e.target.value as Values["budget"])
-              }
+              onChange={e => update("budget", e.target.value as BudgetTier)}
             >
-              {[
-                "Not sure yet",
-                "Under $500",
-                "$500 – $1,500",
-                "$1,500 – $5,000",
-                "$5,000+",
-              ].map(item => (
-                <option key={item}>{item}</option>
+              {BUDGET_TIERS.map(item => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
               ))}
             </select>
           </label>
-          <label>
+          <label htmlFor={`${id}-timeline`}>
             Expected timeline
             <select
+              id={`${id}-timeline`}
               aria-label="Expected timeline"
               value={values.timeline}
               onChange={e =>
-                update("timeline", e.target.value as Values["timeline"])
+                update("timeline", e.target.value as TimelineOption)
               }
             >
-              {[
-                "Exploring options",
-                "ASAP · 1–2 weeks",
-                "This month",
-                "1–3 months",
-                "Flexible / ongoing",
-              ].map(item => (
-                <option key={item}>{item}</option>
+              {TIMELINE_OPTIONS.map(item => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
               ))}
             </select>
           </label>
         </div>
       </details>
+
       <label className="inquiry-honeypot" aria-hidden="true">
         Website
         <input
@@ -191,6 +215,7 @@ export function ProjectInquiryForm({
           tabIndex={-1}
         />
       </label>
+
       {submit.error && (
         <p className="inquiry-error" role="alert">
           Your inquiry wasn’t saved. Please try again, or{" "}
@@ -198,6 +223,7 @@ export function ProjectInquiryForm({
           is still here.
         </p>
       )}
+
       <button
         className="button button--primary inquiry-submit"
         disabled={submit.isPending}
@@ -205,16 +231,18 @@ export function ProjectInquiryForm({
       >
         {submit.isPending ? (
           <>
-            <LoaderCircle className="spin" size={17} /> Sending…
+            <LoaderCircle className="spin" size={17} aria-hidden="true" />{" "}
+            Sending…
           </>
         ) : (
           <>
-            Send project inquiry <Send size={17} />
+            Send inquiry <Send size={17} aria-hidden="true" />
           </>
         )}
       </button>
+
       <p className="inquiry-note">
-        Your details are used to respond to this inquiry. Automated spam
+        Your details are used only to respond to this message. Automated spam
         screening protects this form.
       </p>
       <CalendlyBookingPanel />

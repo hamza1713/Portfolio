@@ -62,12 +62,12 @@ export function PortfolioAssistant() {
     ? [
         `How does ${project.title} work?`,
         `What are the limits of ${project.title}?`,
-        "How can Hamza help my team?",
+        "Is Hamza open to full-time roles?",
       ]
     : [
         "What did Hamza build in FinSight?",
-        "Explain the code review agent",
-        "How can he help with a RAG system?",
+        "Explain the AI Code Review Agent",
+        "Is Hamza open to full-time roles?",
       ];
   return (
     <aside className="portfolio-assistant" aria-label="Portfolio assistant">
@@ -77,8 +77,8 @@ export function PortfolioAssistant() {
             className="portfolio-assistant__trigger"
             aria-label="Ask about my work"
           >
-            <MessageCircleMore size={20} />
-            <span>Ask about my work</span>
+            <MessageCircleMore size={18} aria-hidden="true" />
+            <span>Ask AI</span>
           </button>
         </DialogTrigger>
         <DialogContent

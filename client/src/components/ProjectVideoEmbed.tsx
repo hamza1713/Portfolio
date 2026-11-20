@@ -7,6 +7,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+
 function embedUrl(url: string) {
   if (url.startsWith("/") && !url.startsWith("//")) return { video: true, url };
   try {
@@ -38,6 +39,7 @@ function embedUrl(url: string) {
     return null;
   }
 }
+
 export function ProjectVideoEmbed({
   title,
   videoUrl,
@@ -58,10 +60,11 @@ export function ProjectVideoEmbed({
   if (!source)
     return (
       <p className="media-unavailable">
-        <Film size={17} /> Walkthrough unavailable. Explore the case study and
-        source code.
+        <Film size={17} aria-hidden="true" /> Walkthrough unavailable. Explore
+        the case study and source code.
       </p>
     );
+
   return (
     <Dialog
       open={open}
@@ -71,7 +74,11 @@ export function ProjectVideoEmbed({
       }}
     >
       <DialogTrigger asChild>
-        <button className={compact ? "video-link" : "video-poster"}>
+        <button
+          type="button"
+          data-compact={compact ? "" : undefined}
+          className={compact ? "video-link" : "video-poster"}
+        >
           {!compact && poster && (
             <img
               src={poster}
@@ -82,16 +89,16 @@ export function ProjectVideoEmbed({
             />
           )}
           <span>
-            <Play size={compact ? 15 : 22} fill="currentColor" />
-            {compact ? "Watch demo" : `Watch the ${title} walkthrough`}
+            <Play size={compact ? 14 : 22} fill="currentColor" aria-hidden="true" />
+            {compact ? "Watch walkthrough" : `Watch the ${title} walkthrough`}
           </span>
         </button>
       </DialogTrigger>
       <DialogContent className="video-dialog">
-        <DialogTitle>{title} · product walkthrough</DialogTitle>
+        <DialogTitle>{title} · narrated walkthrough</DialogTitle>
         <DialogDescription>
-          Recorded from the project. Use the playback controls to explore at
-          your own pace.
+          Narrated product walkthrough based on the running application screens.
+          Use playback controls to inspect each step at your own pace.
         </DialogDescription>
         {open &&
           (error ? (
@@ -103,11 +110,13 @@ export function ProjectVideoEmbed({
             <video
               src={source.url}
               poster={poster}
+              width={1280}
+              height={720}
               controls
               playsInline
               autoPlay
               preload="none"
-              aria-label={`${title} recorded walkthrough`}
+              aria-label={`${title} narrated walkthrough`}
               onError={() => setError(true)}
             >
               Your browser does not support video playback.
@@ -115,7 +124,7 @@ export function ProjectVideoEmbed({
           ) : (
             <iframe
               src={source.url}
-              title={`${title} recorded walkthrough`}
+              title={`${title} narrated walkthrough`}
               allow="fullscreen; picture-in-picture"
               allowFullScreen
             />

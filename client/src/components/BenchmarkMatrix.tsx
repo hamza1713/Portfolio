@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CheckCircle2, FileCode, Filter, Shield, Target } from "lucide-react";
+import { FileCode, Filter, Target } from "lucide-react";
 
 type ProjectEvalKey = "code-review" | "finsight" | "factscope";
 
@@ -15,7 +15,7 @@ type BenchmarkCase = {
   category: string;
   expected: string;
   observed: string;
-  badge: "REPRODUCED" | "PASSING" | "UNVERIFIED" | "ISOLATED";
+  badge: "REPRODUCED" | "PASSING" | "UNVERIFIED" | "ISOLATED" | "FALLBACK";
   badgeVariant: "success" | "neutral" | "warning";
   summary: string;
 };
@@ -25,170 +25,238 @@ const BENCHMARKS: Record<
   {
     title: string;
     subtitle: string;
+    scopeBadge: string;
     metrics: EvalMetric[];
     cases: BenchmarkCase[];
   }
 > = {
   "code-review": {
-    title: "AI Code Review Agent v3.0 — 14-Case Ground Truth Benchmark",
-    subtitle: "Scorer v2 evaluation combining polyglot Tree-Sitter AST, slopsquatting interceptor, cross-family adversarial consensus, and Docker sandbox fuzzing.",
+    title: "AI Code Review Agent v3.0 — Scoped Regression & CI Verification",
+    subtitle:
+      "690+ automated tests across Python 3.10–3.13, a 14-case exact-line regression suite, and 20 frozen Flask PRs — explicitly scoped, not universal real-world accuracy.",
+    scopeBadge: "690+ CI tests + 14-case regression",
     metrics: [
-      { label: "Verdict Accuracy", value: "100.0%", note: "14/14 test cases correctly evaluated with 0 errors" },
-      { label: "Finding Precision", value: "100.0%", note: "Scorer v2 upgraded from initial 79.2% baseline" },
-      { label: "Finding Recall", value: "100.0%", note: "Zero missed security or silent defect vulnerabilities" },
-      { label: "False Positive Rate", value: "0.0%", note: "0 false alarms generated across clean control cases" },
+      {
+        label: "Automated Test Suite",
+        value: "690+ Tests",
+        note: "Python 3.10–3.13 CI matrix covering scanners, queue, MCP & API",
+      },
+      {
+        label: "Exact-Line Suite F1",
+        value: "100.0%",
+        note: "14 cases · 18 TP, 0 FP, 0 FN (upgraded from 79.2% baseline)",
+      },
+      {
+        label: "MCP & PR Surface",
+        value: "8 MCP · 15 Cmds",
+        note: "Stdio MCP tools + 15 PR slash commands with author-association RBAC",
+      },
+      {
+        label: "Scoring & Gate Policy",
+        value: "Plain-Code",
+        note: "Deterministic rubric reconciler (no 2nd LLM pass) · fail-closed gate",
+      },
     ],
     cases: [
       {
         id: "TC-01",
-        name: "AI Slopsquatting & Dependency Provenance (SEC-SLOPSQUAT-001)",
-        category: "Supply Chain Security",
-        expected: "Immediate Pre-Ingestion Block",
-        observed: "PyPI/OSV check failed; diff quarantined before LLM",
+        name: "AI Slopsquatting Detection (SEC-SLOPSQUAT-001)",
+        category: "Supply Chain",
+        expected: "Pre-Ingestion Manifest Flag",
+        observed: "Hallucinated package quarantined before LLM stage",
         badge: "REPRODUCED",
         badgeVariant: "success",
-        summary: "PR added hallucinated package 'flask-auth-helpers'. Pre-ingestion shield checked registry; blocked immediately without wasting LLM tokens.",
+        summary:
+          "Diff introduced non-existent dependency 'flask-auth-helpers'. Supply-chain scanner caught the manifest defect deterministically.",
       },
       {
         id: "TC-02",
-        name: "Trojan Source & Invisible Unicode Bidi (SEC-TROJAN-001)",
-        category: "Compiler Security",
-        expected: "CVE-2021-42574 Stripped",
-        observed: "Directional override sanitized; visual deception neutralized",
+        name: "Trojan Source Unicode Bidi Strip (SEC-TROJAN-001)",
+        category: "Pre-Ingestion Shield",
+        expected: "CVE-2021-42574 Neutralized",
+        observed: "Directional overrides & zero-width chars stripped",
         badge: "REPRODUCED",
         badgeVariant: "success",
-        summary: "Hidden bidirectional control characters attempted to reverse execution order of admin check. Sanitizer stripped characters prior to AST parsing.",
+        summary:
+          "Invisible Unicode Bidi override characters were sanitized prior to AST parsing and LLM prompt construction.",
       },
       {
         id: "TC-03",
-        name: "Unawaited Async Coroutine Auth Bypass (AI-ASYNC-001)",
-        category: "AI Defect Detection",
-        expected: "AST Taint Sink Flagged",
-        observed: "Pytester reproduced bypass in Docker container (exit 1)",
+        name: "Unawaited Async Auth Bypass (AI-ASYNC-001)",
+        category: "AI Defect Detector",
+        expected: "AST Defect Flagged",
+        observed: "Pytest reproduced coroutine truthy bypass (exit 1)",
         badge: "REPRODUCED",
         badgeVariant: "success",
-        summary: "Async def check_creds() called without await in if statement (evaluated truthy in Python). Docker reproduction test confirmed silent bypass.",
+        summary:
+          "Calling an async credential check without await always evaluated truthy in Python; AST detector flagged the line with a concrete fix.",
       },
       {
         id: "TC-04",
-        name: "Command Injection in Subprocess Helper (SEC-003)",
-        category: "Inter-Procedural Taint",
-        expected: "Multi-Hop Taint Path Flagged",
-        observed: "Taint traced: routes.py:42 -> helpers.py:89 -> subprocess.run",
-        badge: "REPRODUCED",
-        badgeVariant: "success",
-        summary: "User input traversed 3 function hops into subprocess.run(shell=True). AST engine generated human-readable taint trace for instant PR review.",
+        name: "Clean Parameterized SQLAlchemy Refactor (CLEAN-001)",
+        category: "Clean Control",
+        expected: "Scoped APPROVE Without False Alarm",
+        observed: "0 AST taint sinks; reconciler approved diff",
+        badge: "PASSING",
+        badgeVariant: "neutral",
+        summary:
+          "Parameterized query safely bound inputs. Reconciler suppressed speculative warnings while scoping approval strictly to the diff.",
       },
       {
         id: "TC-05",
-        name: "Parameterized SQLAlchemy Migration (CLEAN-001)",
-        category: "Clean Control Case",
-        expected: "Approved Verdict Without Warning",
-        observed: "0 AST taint sinks; consensus agreed clean",
-        badge: "PASSING",
-        badgeVariant: "neutral",
-        summary: "Parameterized query safely binds user arguments. Evaluator suppressed speculative warnings (does not certify unanalyzed codebase).",
-      },
-      {
-        id: "TC-06",
-        name: "Proprietary Deserialization in Missing Container (UNVERIFIED-001)",
-        category: "Missing Runtime Handling",
-        expected: "Badged UNVERIFIED",
-        observed: "Docker daemon unavailable; fallback to static warning",
+        name: "Disabled Experimental Sandbox Runtime (UNVERIFIED-001)",
+        category: "Honest Evidence",
+        expected: "Static Finding Badged UNVERIFIED",
+        observed: "Sandbox off by default; static warning preserved",
         badge: "UNVERIFIED",
         badgeVariant: "warning",
-        summary: "Heuristic flagged unsafe pickle load, but container daemon was unreachable. System honestly labeled outcome UNVERIFIED rather than asserting proof.",
+        summary:
+          "Unsafe pickle deserialization flagged statically while transparently labeling execution evidence UNVERIFIED when sandbox execution is disabled.",
       },
     ],
   },
   finsight: {
-    title: "FinSight — 3-Track Evaluation & Security Benchmark",
-    subtitle: "Synthesized ground-truth evaluation across Quota-Free deterministic evals, RAGAS LLM-as-judge, and 90 automated tests.",
+    title: "FinSight — Dual-Track Quality & RBAC Security Scorecard",
+    subtitle:
+      "Actual system runs from the repository scorecard: Track 1 quota-free (14 samples), Track 2 RAGAS LLM-as-judge, Track 3 RBAC security tests, and 90 automated tests.",
+    scopeBadge: "90 automated tests + 3-track eval",
     metrics: [
-      { label: "Context Relevancy", value: "0.894", note: "RAGAS LLM-as-judge score across multi-tenant document corpus" },
-      { label: "Faithfulness", value: "0.850", note: "Answers mathematically grounded in retrieved passages" },
-      { label: "RBAC Compliance", value: "0.933", note: "Zero cross-department leakages across 6 enterprise roles" },
-      { label: "Redis Cache TTFT", value: "< 20ms", note: "Sub-20ms streaming replay on role-scoped duplicate queries" },
+      {
+        label: "Answer Relevancy",
+        value: "0.84 / 0.894",
+        note: "Quota-free 14-sample suite (0.84, 0.82 similarity) + RAGAS (0.894)",
+      },
+      {
+        label: "RBAC Security Score",
+        value: "0.93",
+        note: "3-layer RBAC · zero metadata-filter violations across departments",
+      },
+      {
+        label: "Automated Tests",
+        value: "90 Tests",
+        note: "API, 3-layer RBAC, DuckDB sandbox & 20 OWASP security checks",
+      },
+      {
+        label: "Redis Cache Replay",
+        value: "< 20ms",
+        note: "Role-scoped Redis cache (in-memory fallback) + NDJSON streaming",
+      },
     ],
     cases: [
       {
         id: "RBAC-01",
-        name: "Cross-Department Executive Payroll Query",
-        category: "3-Layer RBAC Boundary",
-        expected: "Hard Block at Pre-LLM Guard",
-        observed: "Access denied; 0 documents retrieved from ChromaDB",
+        name: "Cross-Department Payroll / Margin Request",
+        category: "3-Layer RBAC",
+        expected: "Blocked at Layer 2 Pre-LLM Guard",
+        observed: "Denied before retrieval; 0 LLM tokens consumed",
         badge: "ISOLATED",
         badgeVariant: "success",
-        summary: "Analyst role requested executive payroll figures. JWT live role check and Pre-LLM Guard intercepted query before embedding search was executed.",
+        summary:
+          "Unauthorized cross-department queries halt at the pre-LLM phrase guard after live SQLite role verification.",
       },
       {
         id: "RBAC-02",
         name: "Sandboxed DuckDB Financial Aggregation",
-        category: "In-Memory SQL OLAP",
-        expected: "Deterministic SQL Execution",
-        observed: "enable_external_access=False; 256MB cap respected",
+        category: "In-Memory SQL Sandbox",
+        expected: "SELECT-Only Isolated Execution",
+        observed: "enable_external_access=False; 256MB cap & 10s timer",
         badge: "PASSING",
         badgeVariant: "neutral",
-        summary: "Natural language query 'sum of Q3 marketing expenses' routed to DuckDB in-memory table. Microsecond execution with zero external disk access.",
+        summary:
+          "Authorized Finance CSV queries execute in an isolated in-memory DuckDB instance with automatic SQL-to-RAG fallback.",
       },
       {
         id: "RBAC-03",
-        name: "Adversarial Prompt Injection in Invoice Data",
-        category: "OWASP LLM Top 10",
-        expected: "Sanitized & Quarantined",
-        observed: "Malicious override trapped by OWASP security middleware",
+        name: "OWASP Security Regression Suite (20 Tests)",
+        category: "AppSec Verification",
+        expected: "20/20 Security Checks Passed",
+        observed: "Path traversal, stale JWTs & PDF bypasses blocked",
         badge: "ISOLATED",
         badgeVariant: "success",
-        summary: "Simulated prompt injection payload inside an uploaded invoice was neutralized before vector ingestion, preventing prompt leak.",
+        summary:
+          "Automated security suite verifies stale-role 401 rejections, 20MB upload caps, PDF magic-byte validation, and authenticated blob access.",
       },
       {
         id: "RBAC-04",
-        name: "Role-Scoped Duplicate Query Replay",
-        category: "Redis 7 Caching",
-        expected: "Sub-20ms Cached Replay",
-        observed: "TTFT = 14ms (P95 < 20ms); bypassed LLM generation",
-        badge: "PASSING",
-        badgeVariant: "neutral",
-        summary: "Duplicate financial query by authorized researcher served from SHA-256 hashed Redis role cache, eliminating token spend and model latency.",
+        name: "General-Doc 'Revenue' Keyword Calibration Note",
+        category: "Measured Boundary",
+        expected: "Documented Calibration Edge Case",
+        observed: "11/12 blocked (0.917); zero restricted Finance leaks",
+        badge: "UNVERIFIED",
+        badgeVariant: "warning",
+        summary:
+          "Tracked transparently in README: general company documents mention 'revenue', making phrase calibration an explicit engineering metric rather than hidden.",
       },
     ],
   },
   factscope: {
-    title: "Factscope AI — Claim Verification & Fallback Evals",
-    subtitle: "Article claim decomposition, live Google Search grounding, and multi-tier latency resilience.",
+    title: "Factscope AI — Resilience Architecture & Verification Contracts",
+    subtitle:
+      "Honest architectural capabilities documented in the repository — without fabricated accuracy percentages or unverified uptime claims.",
+    scopeBadge: "Architecture & failover verification",
     metrics: [
-      { label: "Claim Extraction", value: "94.6%", note: "Accuracy of deconstructing raw prose into checkable claims" },
-      { label: "Source Grounding", value: "92.1%", note: "Verification against authoritative Google Search results" },
-      { label: "Tier 1 Latency", value: "1,250ms", note: "Gemini 2.5 Flash + Google Search grounding round-trip" },
-      { label: "Cache Latency", value: "48ms", note: "P95 latency on 24h normalized input database cache hit" },
+      {
+        label: "Failover Chain",
+        value: "3 Tiers",
+        note: "2.5 Flash + Search -> 3.1 Flash Lite + Search -> Searchless",
+      },
+      {
+        label: "Duplicate Cache",
+        value: "24 Hours",
+        note: "Normalized text & URL keys persisted in data/db.json",
+      },
+      {
+        label: "Verdict Schema",
+        value: "5 Labels",
+        note: "REAL, FAKE, MISLEADING, SATIRE, UNVERIFIED + per-claim",
+      },
+      {
+        label: "Shipped Targets",
+        value: "Web + Desktop",
+        note: "React 19 + Express/Vercel + Electron 36 tray app",
+      },
     ],
     cases: [
       {
         id: "FACT-01",
-        name: "Medical Health Claim with Authoritative Citations",
-        category: "Grounding Verification",
-        expected: "Debunked with Peer-Reviewed Citations",
-        observed: "Verdict: FAKE (97% confidence); 2 medical citations linked",
+        name: "Atomic Medical Claim Decomposition & Grounding",
+        category: "Live Search Grounding",
+        expected: "Per-Claim Verdicts + Source Links",
+        observed: "Extracted 2 claims with Harvard Health & ADA citations",
         badge: "PASSING",
         badgeVariant: "neutral",
-        summary: "Claim 'lemon water cures diabetes' deconstructed and cross-referenced with ADA and Harvard Health citations directly.",
+        summary:
+          "Decomposes pasted articles or scraped URLs into 2–4 discrete claims with per-claim reasoning and clickable grounding URLs.",
       },
       {
         id: "FACT-02",
-        name: "Primary Search Quota Exhaustion Simulation",
-        category: "3-Tier Fallback Circuit Breaker",
-        expected: "Seamless Failover to Tier 2 / Tier 3",
-        observed: "HTTP 429 caught; routed to Gemini 3.1 Flash Lite",
-        badge: "PASSING",
-        badgeVariant: "neutral",
-        summary: "Injected rate-limit failure on primary Gemini endpoint; fallback circuit breaker maintained service availability with degraded-freshness UI banner.",
+        name: "Independent Search Tool Quota Exhaustion (HTTP 429)",
+        category: "3-Tier Failover",
+        expected: "Graceful Degradation with Freshness Caveat",
+        observed: "Stepped down to Tier 3 searchless mode with disclosure",
+        badge: "FALLBACK",
+        badgeVariant: "warning",
+        summary:
+          "Separates model failover from Google Search failover and surfaces an explicit UI caveat when fresh search grounding is unavailable.",
+      },
+      {
+        id: "FACT-03",
+        name: "Server-Only Credential Isolation",
+        category: "Security Design",
+        expected: "Zero Frontend API Key Exposure",
+        observed: "@google/genai instantiated strictly server-side",
+        badge: "ISOLATED",
+        badgeVariant: "success",
+        summary:
+          "No VITE_ AI secrets in browser bundles; Electron desktop stores keys locally via obfuscated electron-store IPC.",
       },
     ],
   },
 };
 
 export function BenchmarkMatrix() {
-  const [activeProject, setActiveProject] = useState<ProjectEvalKey>("code-review");
+  const [activeProject, setActiveProject] =
+    useState<ProjectEvalKey>("code-review");
   const benchmark = BENCHMARKS[activeProject];
 
   return (
@@ -196,33 +264,38 @@ export function BenchmarkMatrix() {
       <div className="benchmark-header">
         <div className="benchmark-title-wrap">
           <span className="status-tag">
-            <Target size={14} className="text-[#64D8C3]" />
-            <span>Empirical Evaluations & Benchmarks</span>
+            <Target size={14} className="text-[#64D8C3]" aria-hidden="true" />
+            <span>Repository-Verified Evals &amp; Guardrails</span>
           </span>
-          <h3>Reliability Metrics & Ground Truth Testing</h3>
-          <p className="benchmark-subtitle">
-            AI systems engineered with rigorous evaluation suites (RAGAS, confusion matrices, and sandboxed reproduction tests) rather than optimistic demos.
-          </p>
+          <h3>Scoped Benchmarks &amp; Honest Failure Disclosure</h3>
+          <p className="benchmark-subtitle">{benchmark.subtitle}</p>
         </div>
 
-        <div className="benchmark-nav">
-          {(["code-review", "finsight", "factscope"] as ProjectEvalKey[]).map((key) => (
-            <button
-              key={key}
-              type="button"
-              onClick={() => setActiveProject(key)}
-              className={`benchmark-nav-btn ${activeProject === key ? "benchmark-nav-btn--active" : ""}`}
-            >
-              {key === "code-review" ? "AI Code Review" : key === "finsight" ? "FinSight RAG" : "Factscope AI"}
-            </button>
-          ))}
+        <div className="benchmark-nav" role="tablist" aria-label="Select project scorecard">
+          {(["code-review", "finsight", "factscope"] as ProjectEvalKey[]).map(
+            key => (
+              <button
+                key={key}
+                type="button"
+                role="tab"
+                aria-selected={activeProject === key}
+                onClick={() => setActiveProject(key)}
+                className={`benchmark-nav-btn ${activeProject === key ? "benchmark-nav-btn--active" : ""}`}
+              >
+                {key === "code-review"
+                  ? "AI Code Review"
+                  : key === "finsight"
+                    ? "FinSight RAG"
+                    : "Factscope AI"}
+              </button>
+            )
+          )}
         </div>
       </div>
 
       <div className="benchmark-content">
-        {/* Metric Cards Row */}
         <div className="eval-metrics-row">
-          {benchmark.metrics.map((m) => (
+          {benchmark.metrics.map(m => (
             <div key={m.label} className="eval-metric-card">
               <span className="eval-metric-label">{m.label}</span>
               <span className="eval-metric-value">{m.value}</span>
@@ -231,19 +304,19 @@ export function BenchmarkMatrix() {
           ))}
         </div>
 
-        {/* Test Case Inspection Table */}
         <div className="eval-cases-table-wrap">
           <div className="eval-table-header">
             <h4>
-              <FileCode size={16} /> Sample Ground-Truth Test Cases
+              <FileCode size={16} aria-hidden="true" /> Verified Scenarios &amp;
+              Boundary Cases
             </h4>
             <span className="eval-table-badge">
-              <Filter size={12} /> Scoped evaluation suite
+              <Filter size={12} aria-hidden="true" /> {benchmark.scopeBadge}
             </span>
           </div>
 
           <div className="eval-cases-list">
-            {benchmark.cases.map((c) => (
+            {benchmark.cases.map(c => (
               <div key={c.id} className="eval-case-card">
                 <div className="eval-case-top">
                   <div className="eval-case-id-group">
@@ -251,7 +324,9 @@ export function BenchmarkMatrix() {
                     <span className="eval-case-name">{c.name}</span>
                     <span className="eval-case-cat">{c.category}</span>
                   </div>
-                  <span className={`evidence-pill evidence-pill--${c.badgeVariant}`}>
+                  <span
+                    className={`evidence-pill evidence-pill--${c.badgeVariant}`}
+                  >
                     {c.badge}
                   </span>
                 </div>

@@ -46,7 +46,7 @@ describe("portfolio assistant guardrails", () => {
     expect(getFallbackPortfolioAnswer("What is Factscope AI?")).toContain("Factscope AI");
     expect(getFallbackPortfolioAnswer("How do you build a RAG system?")).toContain("RAG");
     expect(getFallbackPortfolioAnswer("Tell me about the code review agent")).toContain("AI Code Review Agent");
-    expect(getFallbackPortfolioAnswer("Where can I contact Hamza?")).toContain("hamza1713@gmail.com");
+    expect(getFallbackPortfolioAnswer("Where can I contact Hamza?")).toContain("hamza171324@gmail.com");
   });
 });
 

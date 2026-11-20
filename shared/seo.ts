@@ -1,11 +1,13 @@
 import { getProject, profile, projects } from "./portfolio";
+
 export const publicRoutes = ["/", ...projects.map(p => `/projects/${p.slug}`)];
+
 export function getPageMetadata(pathname: string) {
   const path = pathname.replace(/\/$/, "") || "/";
   const project = getProject(path.split("/")[2] ?? "");
   if (project && path === `/projects/${project.slug}`)
     return {
-      title: `${project.title} — ${profile.name} · AI Engineering`,
+      title: `${project.title} — ${profile.name} · AI Engineer (Full-Stack)`,
       description: project.description,
       image: `/assets/projects/${project.slug}-share.jpg`,
       path,
@@ -13,16 +15,16 @@ export function getPageMetadata(pathname: string) {
     };
   if (path === "/")
     return {
-      title: `${profile.name} — GenAI / AI-ML Engineer`,
+      title: `${profile.name} — AI Engineer (Full-Stack) · Python, FastAPI, React & LLM Systems`,
       description:
-        "Explore Hamza Ali’s RAG systems, AI agents, and evaluation workflows through real demos, case studies, and interactive architecture examples.",
+        "Full-stack engineer focused on production AI systems: FastAPI backends, React frontends, 3-layer RBAC RAG, CrewAI Flows agents, MCP servers, 780+ automated tests, and Docker deployment.",
       image: "/assets/og-image.jpg",
       path,
       noindex: false,
     };
   return {
     title: `${path === "/admin" ? "Owner dashboard" : path === "/thank-you" ? "Inquiry received" : "Page not found"} — ${profile.name}`,
-    description: "Hamza Ali’s AI engineering portfolio.",
+    description: "Hamza Ali — AI Engineer (Full-Stack) portfolio.",
     image: "/assets/og-image.jpg",
     path,
     noindex: true,

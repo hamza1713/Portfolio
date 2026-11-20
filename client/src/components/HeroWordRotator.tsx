@@ -5,24 +5,32 @@ export function HeroWordRotator({ words }: { words: string[] }) {
   const [fadeState, setFadeState] = useState<"in" | "out">("in");
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setFadeState("out");
-      setTimeout(() => {
-        setIndex((prev) => (prev + 1) % words.length);
-        setFadeState("in");
-      }, 300);
-    }, 2800);
+    if (typeof window === "undefined" || words.length <= 1) return;
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (media.matches) return;
 
-    return () => clearInterval(interval);
+    let timeoutId: number | undefined;
+    const intervalId = window.setInterval(() => {
+      setFadeState("out");
+      timeoutId = window.setTimeout(() => {
+        setIndex(prev => (prev + 1) % words.length);
+        setFadeState("in");
+      }, 260);
+    }, 3000);
+
+    return () => {
+      window.clearInterval(intervalId);
+      if (timeoutId !== undefined) window.clearTimeout(timeoutId);
+    };
   }, [words.length]);
 
   return (
     <span className="relative inline-block align-baseline whitespace-nowrap">
       <span
-        className={`inline-block font-bold tracking-tight text-[#64D8C3] transition-all duration-300 ${
+        className={`inline-block font-semibold tracking-tight text-[#64D8C3] transition-[opacity,transform] duration-250 ${
           fadeState === "in"
-            ? "opacity-100 blur-0 translate-y-0"
-            : "opacity-0 blur-sm -translate-y-2"
+            ? "opacity-100 translate-y-0"
+            : "opacity-0 -translate-y-1.5"
         }`}
       >
         {words[index]}

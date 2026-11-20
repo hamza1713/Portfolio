@@ -1,87 +1,94 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
   <defs>
     <linearGradient id="cr-bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0d1411" />
-      <stop offset="100%" stop-color="#141f1a" />
+      <stop offset="0%" stop-color="#090d16" />
+      <stop offset="100%" stop-color="#0f172a" />
     </linearGradient>
-    <pattern id="cr-grid" width="30" height="30" patternUnits="userSpaceOnUse">
-      <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#1d2822" stroke-width="1" stroke-opacity="0.4" />
+    <pattern id="cr-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1e293b" stroke-width="1" stroke-opacity="0.45" />
     </pattern>
   </defs>
 
   <rect width="800" height="500" fill="url(#cr-bg)" />
   <rect width="800" height="500" fill="url(#cr-grid)" />
 
-  <!-- Frame & Title -->
-  <rect x="40" y="30" width="720" height="440" rx="6" fill="#131b17" stroke="#2a3c32" stroke-width="1.5" />
+  <!-- Main Frame -->
+  <rect x="28" y="24" width="744" height="452" rx="14" fill="#0c1220" stroke="#24324a" stroke-width="1.5" />
+  <rect x="28" y="24" width="744" height="42" rx="14" fill="#111a2e" />
+  <line x1="28" y1="66" x2="772" y2="66" stroke="#24324a" stroke-width="1" />
 
-  <rect x="40" y="30" width="720" height="40" fill="#19241f" rx="6" />
-  <text x="60" y="55" font-family="'DM Mono', monospace" font-size="11" fill="#8fff00" letter-spacing="1.5">AI CODE REVIEW AGENT // DETERMINISTIC-FIRST MULTI-AGENT PIPELINE</text>
-  <text x="735" y="55" font-family="'DM Mono', monospace" font-size="10" fill="#71877b" text-anchor="end">EMPIRICALLY VERIFIED</text>
+  <text x="50" y="50" font-family="'DM Mono', ui-monospace, monospace" font-size="11" fill="#64d8c3" letter-spacing="1.2">AI CODE REVIEW AGENT v3.0 // EVIDENCE-FIRST PIPELINE</text>
+  <text x="750" y="50" font-family="'DM Mono', ui-monospace, monospace" font-size="10" fill="#94a3b8" text-anchor="end">ADVISORY · FAIL-CLOSED</text>
 
-  <!-- 1. DETERMINISTIC PRE-SCAN -->
-  <g transform="translate(65, 95)">
-    <rect width="185" height="175" rx="4" fill="#18231e" stroke="#8fff00" stroke-width="1.5" />
-    <text x="14" y="26" font-family="'DM Mono', monospace" font-size="10" fill="#8fff00">01 // PRE-SCAN</text>
-    <text x="14" y="52" font-family="'IBM Plex Sans', sans-serif" font-weight="700" font-size="15" fill="#ffffff">Zero-LLM-Cost Layer</text>
-    <line x1="14" y1="66" x2="171" y2="66" stroke="#2b3d33" stroke-width="1" />
-    <text x="14" y="88" font-family="'DM Mono', monospace" font-size="11" fill="#93a89c">• Semgrep + Bandit + Ruff</text>
-    <text x="14" y="108" font-family="'DM Mono', monospace" font-size="11" fill="#93a89c">• AST call-graph memory</text>
-    <text x="14" y="128" font-family="'DM Mono', monospace" font-size="11" fill="#93a89c">• .code-review.yaml rules</text>
-    <text x="14" y="152" font-family="'DM Mono', monospace" font-size="10" fill="#8fff00">Sub-millisecond per PR</text>
+  <!-- Stage 1 -->
+  <g transform="translate(50, 90)">
+    <rect width="205" height="215" rx="10" fill="#101829" stroke="#64d8c3" stroke-width="1.5" />
+    <text x="16" y="26" font-family="'DM Mono', ui-monospace, monospace" font-size="10" fill="#64d8c3">01 // ZERO-TOKEN SAST</text>
+    <text x="16" y="50" font-family="'Space Grotesk', Inter, sans-serif" font-weight="700" font-size="15" fill="#f8fafc">Deterministic First</text>
+    <line x1="16" y1="64" x2="189" y2="64" stroke="#24324a" stroke-width="1" />
+    <text x="16" y="88" font-family="'DM Mono', ui-monospace, monospace" font-size="11" fill="#cbd5e1">• Semgrep · Bandit · Ruff</text>
+    <text x="16" y="110" font-family="'DM Mono', ui-monospace, monospace" font-size="11" fill="#cbd5e1">• AST constant folder</text>
+    <text x="16" y="132" font-family="'DM Mono', ui-monospace, monospace" font-size="11" fill="#cbd5e1">• AST call-graph index</text>
+    <text x="16" y="154" font-family="'DM Mono', ui-monospace, monospace" font-size="11" fill="#cbd5e1">• Trojan Bidi + Slopsquat</text>
+    <text x="16" y="176" font-family="'DM Mono', ui-monospace, monospace" font-size="11" fill="#cbd5e1">• 6-lang Tree-Sitter map</text>
+    <text x="16" y="200" font-family="'DM Mono', ui-monospace, monospace" font-size="10" fill="#64d8c3">Zero LLM tokens on pre-scan</text>
   </g>
 
   <!-- Arrow 1 -->
-  <path d="M 250 182 L 295 182" fill="none" stroke="#8fff00" stroke-width="2" />
-  <polygon points="300,182 292,177 292,187" fill="#8fff00" />
+  <path d="M 255 198 L 292 198" fill="none" stroke="#64d8c3" stroke-width="2" />
+  <polygon points="298,198 289,193 289,203" fill="#64d8c3" />
 
-  <!-- 2. MULTI-AGENT CREW -->
-  <g transform="translate(300, 95)">
-    <rect width="215" height="175" rx="4" fill="#1c2822" stroke="#32473a" stroke-width="1" />
-    <text x="14" y="26" font-family="'DM Mono', monospace" font-size="10" fill="#8fff00">02 // MULTI-AGENT CREW</text>
-    <text x="14" y="50" font-family="'IBM Plex Sans', sans-serif" font-weight="600" font-size="13" fill="#ffffff">Senior Dev + Security Eng.</text>
-    <text x="14" y="68" font-family="'DM Mono', monospace" font-size="10" fill="#8ba093">run async, in parallel</text>
-    <line x1="14" y1="82" x2="201" y2="82" stroke="#25372d" stroke-width="1" />
-    <text x="14" y="104" font-family="'IBM Plex Sans', sans-serif" font-weight="600" font-size="13" fill="#ffffff">Tech Lead Synthesis</text>
-    <text x="14" y="122" font-family="'DM Mono', monospace" font-size="10" fill="#8ba093">Confidence rubric + verdict</text>
-    <text x="14" y="148" font-family="'DM Mono', monospace" font-size="10" fill="#8fff00">Every claim traces upstream</text>
+  <!-- Stage 2 -->
+  <g transform="translate(298, 90)">
+    <rect width="205" height="215" rx="10" fill="#101829" stroke="#334155" stroke-width="1.2" />
+    <text x="16" y="26" font-family="'DM Mono', ui-monospace, monospace" font-size="10" fill="#b5a0f3">02 // CREWAI FLOWS</text>
+    <text x="16" y="50" font-family="'Space Grotesk', Inter, sans-serif" font-weight="700" font-size="15" fill="#f8fafc">3-Agent Crew</text>
+    <line x1="16" y1="64" x2="189" y2="64" stroke="#24324a" stroke-width="1" />
+    <text x="16" y="88" font-family="'DM Mono', ui-monospace, monospace" font-size="11" fill="#cbd5e1">• Senior Dev + Security</text>
+    <text x="16" y="110" font-family="'DM Mono', ui-monospace, monospace" font-size="11" fill="#cbd5e1">• Tech Lead (parallel)</text>
+    <text x="16" y="132" font-family="'DM Mono', ui-monospace, monospace" font-size="11" fill="#cbd5e1">• Plain-code reconciler</text>
+    <text x="16" y="154" font-family="'DM Mono', ui-monospace, monospace" font-size="11" fill="#cbd5e1">• No 2nd LLM merge pass</text>
+    <text x="16" y="176" font-family="'DM Mono', ui-monospace, monospace" font-size="11" fill="#cbd5e1">• Opt-in pytest sandbox</text>
+    <text x="16" y="200" font-family="'DM Mono', ui-monospace, monospace" font-size="10" fill="#b5a0f3">Grounded in AST + RAG context</text>
   </g>
 
   <!-- Arrow 2 -->
-  <path d="M 515 182 L 560 182" fill="none" stroke="#8fff00" stroke-width="2" />
-  <polygon points="565,182 557,177 557,187" fill="#8fff00" />
+  <path d="M 503 198 L 540 198" fill="none" stroke="#64d8c3" stroke-width="2" />
+  <polygon points="546,198 537,193 537,203" fill="#64d8c3" />
 
-  <!-- 3. SANDBOX VERIFICATION -->
-  <g transform="translate(568, 95)">
-    <rect width="162" height="175" rx="4" fill="#18231e" stroke="#8fff00" stroke-width="1.5" />
-    <text x="14" y="26" font-family="'DM Mono', monospace" font-size="10" fill="#8fff00">03 // PROVE IT</text>
-    <text x="14" y="50" font-family="'IBM Plex Sans', sans-serif" font-weight="700" font-size="14" fill="#ffffff">Sandbox Runner</text>
-    <text x="14" y="68" font-family="'DM Mono', monospace" font-size="10" fill="#8ba093">Generated pytest suite</text>
-    <line x1="14" y1="82" x2="148" y2="82" stroke="#2b3d33" stroke-width="1" />
-    <text x="14" y="102" font-family="'DM Mono', monospace" font-size="10" fill="#93a89c">REPRODUCED</text>
-    <text x="14" y="120" font-family="'DM Mono', monospace" font-size="10" fill="#93a89c">PASSING</text>
-    <text x="14" y="138" font-family="'DM Mono', monospace" font-size="10" fill="#93a89c">UNVERIFIED</text>
-    <text x="14" y="156" font-family="'DM Mono', monospace" font-size="10" fill="#5b7466">HEURISTIC</text>
+  <!-- Stage 3 -->
+  <g transform="translate(546, 90)">
+    <rect width="204" height="215" rx="10" fill="#101829" stroke="#64d8c3" stroke-width="1.5" />
+    <text x="16" y="26" font-family="'DM Mono', ui-monospace, monospace" font-size="10" fill="#64d8c3">03 // GATEWAY &amp; OPS</text>
+    <text x="16" y="50" font-family="'Space Grotesk', Inter, sans-serif" font-weight="700" font-size="15" fill="#f8fafc">Durable Delivery</text>
+    <line x1="16" y1="64" x2="188" y2="64" stroke="#24324a" stroke-width="1" />
+    <text x="16" y="88" font-family="'DM Mono', ui-monospace, monospace" font-size="11" fill="#cbd5e1">• SQLite WAL job queue</text>
+    <text x="16" y="110" font-family="'DM Mono', ui-monospace, monospace" font-size="11" fill="#cbd5e1">• HMAC + Bearer fail-closed</text>
+    <text x="16" y="132" font-family="'DM Mono', ui-monospace, monospace" font-size="11" fill="#cbd5e1">• 15 RBAC slash commands</text>
+    <text x="16" y="154" font-family="'DM Mono', ui-monospace, monospace" font-size="11" fill="#cbd5e1">• Check Runs + SARIF 2.1</text>
+    <text x="16" y="176" font-family="'DM Mono', ui-monospace, monospace" font-size="11" fill="#cbd5e1">• GitHub · GitLab · BB</text>
+    <text x="16" y="200" font-family="'DM Mono', ui-monospace, monospace" font-size="10" fill="#64d8c3">Posting off by default</text>
   </g>
 
-  <!-- Bottom Metric Bar -->
-  <g transform="translate(65, 335)">
-    <rect width="670" height="110" rx="4" fill="#111714" stroke="#212e26" stroke-width="1" />
-    <g transform="translate(30, 25)">
-      <text x="0" y="18" font-family="'DM Mono', monospace" font-size="10" fill="#71877b">AGENT ROSTER</text>
-      <text x="0" y="44" font-family="'IBM Plex Sans', sans-serif" font-weight="700" font-size="22" fill="#ffffff">3 Agents</text>
-      <text x="0" y="64" font-family="'DM Mono', monospace" font-size="10" fill="#8fff00">12 assigned reasoning skills</text>
+  <!-- Bottom Metrics Strip -->
+  <g transform="translate(50, 336)">
+    <rect width="700" height="114" rx="10" fill="#090d16" stroke="#24324a" stroke-width="1" />
+    <g transform="translate(24, 26)">
+      <text x="0" y="16" font-family="'DM Mono', ui-monospace, monospace" font-size="10" fill="#94a3b8">AUTOMATED CI SUITE</text>
+      <text x="0" y="45" font-family="'Space Grotesk', Inter, sans-serif" font-weight="700" font-size="19" fill="#ffffff">690+ Tests</text>
+      <text x="0" y="68" font-family="'DM Mono', ui-monospace, monospace" font-size="10" fill="#64d8c3">Python 3.10–3.13 matrix</text>
     </g>
-    <g transform="translate(260, 25)">
-      <text x="0" y="18" font-family="'DM Mono', monospace" font-size="10" fill="#71877b">GROUND-TRUTH BENCHMARK</text>
-      <text x="0" y="44" font-family="'IBM Plex Sans', sans-serif" font-weight="700" font-size="22" fill="#ffffff">14-case report</text>
-      <text x="0" y="64" font-family="'DM Mono', monospace" font-size="10" fill="#8fff00">14 hand-authored cases</text>
+    <line x1="226" y1="22" x2="226" y2="92" stroke="#1e293b" stroke-width="1" />
+    <g transform="translate(248, 26)">
+      <text x="0" y="16" font-family="'DM Mono', ui-monospace, monospace" font-size="10" fill="#94a3b8">EXACT-LINE REGRESSION</text>
+      <text x="0" y="45" font-family="'Space Grotesk', Inter, sans-serif" font-weight="700" font-size="19" fill="#ffffff">14 Cases · 100% F1</text>
+      <text x="0" y="68" font-family="'DM Mono', ui-monospace, monospace" font-size="10" fill="#64d8c3">18 TP · 0 FP · 0 FN (scoped)</text>
     </g>
-    <g transform="translate(490, 25)">
-      <text x="0" y="18" font-family="'DM Mono', monospace" font-size="10" fill="#71877b">EDITOR INTEGRATION</text>
-      <text x="0" y="44" font-family="'IBM Plex Sans', sans-serif" font-weight="700" font-size="22" fill="#ffffff">5 MCP Tools</text>
-      <text x="0" y="64" font-family="'DM Mono', monospace" font-size="10" fill="#8fff00">Claude Code · Cursor · Windsurf</text>
+    <line x1="472" y1="22" x2="472" y2="92" stroke="#1e293b" stroke-width="1" />
+    <g transform="translate(494, 26)">
+      <text x="0" y="16" font-family="'DM Mono', ui-monospace, monospace" font-size="10" fill="#94a3b8">MCP &amp; BOT SURFACE</text>
+      <text x="0" y="45" font-family="'Space Grotesk', Inter, sans-serif" font-weight="700" font-size="19" fill="#ffffff">8 MCP · 15 Cmds</text>
+      <text x="0" y="68" font-family="'DM Mono', ui-monospace, monospace" font-size="10" fill="#64d8c3">FastAPI · CLI · Action · Docker</text>
     </g>
   </g>
 </svg>
-

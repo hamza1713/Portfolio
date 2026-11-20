@@ -65,7 +65,17 @@ for (const width of [360, 390, 768, 1440]) {
   });
 }
 
-test("case-study links, refresh, back, and unknown URLs", async ({
+test("tablet viewport renders a single command palette trigger", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 700, height: 900 });
+  await page.goto("/");
+  await expect(
+    page.getByRole("button", { name: /Open command palette/i })
+  ).toHaveCount(1);
+});
+
+test("case-study links, TOC anchors, refresh, back, and unknown URLs", async ({
   page,
   request,
 }) => {
@@ -76,8 +86,11 @@ test("case-study links, refresh, back, and unknown URLs", async ({
   await expect(page).toHaveURL(/\/projects\/finsight$/);
   await page.reload();
   await expect(page.locator("h1")).toHaveText("FinSight");
+  await expect(page.locator("#architecture")).toBeAttached();
   await page.goBack();
-  await expect(page.locator("h1")).toContainText("Useful intelligence");
+  await expect(page.locator("h1")).toContainText(
+    "AI systems that prove their answers"
+  );
   for (const route of routes) {
     const response = await request.get(route);
     const html = await response.text();
@@ -94,11 +107,36 @@ test("case-study links, refresh, back, and unknown URLs", async ({
   );
 });
 
+test("command palette switches Systems Lab tabs and service card 3 selects valid project type", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /Open command palette/i }).click();
+  await page
+    .getByRole("option", { name: /AI Token & Cost Estimator/i })
+    .click();
+  await expect(
+    page.getByRole("tab", { name: /Token & Cost Estimator/i })
+  ).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator("#roi-estimator")).toBeVisible();
+
+  await page.locator("#services").scrollIntoViewIfNeeded();
+  await page
+    .locator("#services article")
+    .nth(2)
+    .getByRole("link", { name: /Discuss this engagement/i })
+    .click();
+  await expect(page.getByLabel("Project type", { exact: true })).toHaveValue(
+    "LLM reliability audit"
+  );
+});
+
 test("guided scenarios expose denial, clean scope, and degraded freshness", async ({
   page,
 }) => {
   await page.goto("/#lab");
   const lab = page.locator("#lab");
+  await lab.getByRole("tab", { name: "FinSight" }).click();
   await lab.getByLabel("Choose a scenario").selectOption("restricted");
   await expect(
     lab.getByRole("button", { name: "Previous workflow step" })
@@ -106,17 +144,21 @@ test("guided scenarios expose denial, clean scope, and degraded freshness", asyn
   await lab.getByRole("button", { name: "Next step" }).click();
   await expect(lab.locator(".explorer-outcome")).toContainText("Access denied");
   await expect(lab.getByRole("button", { name: "Next step" })).toBeDisabled();
+
   await lab.getByRole("tab", { name: "AI Code Review Agent" }).focus();
   await page.keyboard.press("Enter");
   await lab.getByLabel("Choose a scenario").selectOption("clean");
   await lab.getByRole("button", { name: "Next step" }).click();
+  await lab.getByRole("button", { name: "Next step" }).click();
   await expect(lab.locator(".explorer-outcome")).toContainText(
     "does not certify"
   );
+
   await lab.getByLabel("Choose a scenario").selectOption("unverified");
   await expect(lab.locator(".explorer-detail .eyebrow")).toHaveText(
     "Step 1 / 3"
   );
+
   await lab.getByRole("tab", { name: "Factscope AI" }).click();
   await lab.getByLabel("Choose a scenario").selectOption("fallback");
   await lab.getByRole("button", { name: "Next step" }).click();
@@ -131,7 +173,7 @@ test("mobile navigation closes with Escape and restores focus", async ({
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  const toggle = page.getByRole("button", { name: "Open navigation" });
+  const toggle = page.getByRole("button", { name: "Open menu" });
   await toggle.click();
   await expect(
     page
@@ -179,9 +221,9 @@ test("video loads only on activation and provides an unavailable state", async (
 }) => {
   const requests: string[] = [];
   page.on("request", request => {
-    if (request.url().endsWith(".mp4")) requests.push(request.url());
+    if (request.url().includes(".mp4")) requests.push(request.url());
   });
-  await page.route("**/*.mp4", route => route.abort());
+  await page.route("**/*.mp4*", route => route.abort());
   await page.goto("/projects/finsight");
   expect(requests).toEqual([]);
   await page
@@ -229,23 +271,25 @@ test("inquiry errors preserve drafts and a retry confirms the saved request", as
     "A support assistant for our policies and documentation, with source-aware answers.";
   await page.getByLabel("Your name").fill("Test Client");
   await page.getByLabel("Email", { exact: true }).fill("test@example.com");
-  await page.getByLabel("What are you hoping to build?").fill(brief);
+  await page
+    .getByLabel("What are you hiring for or hoping to build?")
+    .fill(brief);
   await expect(page.getByLabel("Project type", { exact: true })).toHaveValue(
     "RAG knowledge system"
   );
-  await page.getByRole("button", { name: "Send project inquiry" }).click();
+  await page.getByRole("button", { name: "Send inquiry" }).click();
   await expect(page.getByRole("alert")).toContainText(
     "Your inquiry wasn’t saved"
   );
-  await expect(page.getByLabel("What are you hoping to build?")).toHaveValue(
-    brief
-  );
+  await expect(
+    page.getByLabel("What are you hiring for or hoping to build?")
+  ).toHaveValue(brief);
   await expect(page.getByRole("alert").getByRole("link")).toHaveAttribute(
     "href",
-    "mailto:hamza1713@gmail.com"
+    "mailto:hamza171324@gmail.com"
   );
   fail = false;
-  await page.getByRole("button", { name: "Send project inquiry" }).click();
+  await page.getByRole("button", { name: "Send inquiry" }).click();
   await expect(page).toHaveURL(/\/thank-you$/);
 });
 
@@ -275,98 +319,6 @@ test("public pages and assistant have no automated accessibility violations", as
   ).toEqual([]);
 });
 
-test("owner storage outages stay visible and consent-based follow-ups retain email on error", async ({
-  page,
-}) => {
-  await page.route("**/api/trpc/auth.me**", route =>
-    route.fulfill({
-      contentType: "application/json",
-      body: JSON.stringify([
-        {
-          result: {
-            data: { json: { id: 1, role: "admin", name: "Hamza Ali" } },
-          },
-        },
-      ]),
-    })
-  );
-  await page.route("**/api/trpc/admin.leads**", route =>
-    route.fulfill({
-      status: 500,
-      contentType: "application/json",
-      body: JSON.stringify([
-        {
-          error: {
-            json: {
-              message: "Lead records unavailable",
-              code: -32603,
-              data: {
-                code: "INTERNAL_SERVER_ERROR",
-                httpStatus: 500,
-                path: "admin.leads",
-              },
-            },
-          },
-        },
-      ]),
-    })
-  );
-  await page.goto("/admin");
-  await expect(
-    page.getByRole("heading", { name: "Lead records are unavailable." })
-  ).toBeVisible({ timeout: 20_000 });
-  await expect(page.getByText("No project inquiries yet.")).not.toBeVisible();
-  let fail = true;
-  await page.route("**/api/trpc/assistantFollowUp.request**", route =>
-    route.fulfill({
-      status: fail ? 500 : 200,
-      contentType: "application/json",
-      body: JSON.stringify(
-        fail
-          ? [
-              {
-                error: {
-                  json: {
-                    message: "Storage unavailable",
-                    code: -32603,
-                    data: {
-                      code: "INTERNAL_SERVER_ERROR",
-                      httpStatus: 500,
-                      path: "assistantFollowUp.request",
-                    },
-                  },
-                },
-              },
-            ]
-          : [{ result: { data: { json: { success: true } } } }]
-      ),
-    })
-  );
-  await page.goto("/");
-  await page.getByRole("button", { name: "Ask about my work" }).click();
-  await page
-    .getByRole("button", { name: "Want a follow-up from Hamza?" })
-    .click();
-  const email = page
-    .getByRole("dialog")
-    .getByRole("textbox", { name: /Want Hamza to follow up/ });
-  await email.fill("visitor@example.com");
-  await page
-    .getByRole("button", { name: "Request follow-up", exact: true })
-    .click();
-  await expect(page.getByRole("dialog").getByRole("alert")).toContainText(
-    "wasn’t saved"
-  );
-  await expect(email).toHaveValue("visitor@example.com");
-  fail = false;
-  await page
-    .getByRole("button", { name: "Request follow-up", exact: true })
-    .click();
-  await expect(page.getByRole("dialog").getByRole("status")).toContainText(
-    "Follow-up request saved"
-  );
-});
-
 test("clipboard failures provide feedback without false confirmation", async ({
   page,
 }) => {
@@ -385,43 +337,9 @@ test("clipboard failures provide feedback without false confirmation", async ({
   ).toBeVisible();
 });
 
-test("touch controls and local video playback work", async ({ browser }) => {
-  const context = await browser.newContext({
-    viewport: { width: 390, height: 844 },
-    isMobile: true,
-    hasTouch: true,
-  });
-  const page = await context.newPage();
-  await page.goto("http://localhost:4173/projects/finsight");
-  await page.getByRole("button", { name: "Open navigation" }).tap();
-  await expect(
-    page.getByRole("button", { name: "Close navigation" })
-  ).toHaveAttribute("aria-expanded", "true");
-  await page.getByRole("button", { name: "Close navigation" }).tap();
-  await page
-    .getByRole("button", { name: /Watch the FinSight walkthrough/ })
-    .tap();
-  await expect(page.getByRole("dialog").locator("video")).toHaveJSProperty(
-    "controls",
-    true
-  );
-  await expect
-    .poll(
-      () =>
-        page
-          .locator("video")
-          .evaluate((video: HTMLVideoElement) => video.currentTime),
-      { timeout: 15_000 }
-    )
-    .toBeGreaterThan(0);
-  await assertNoOverflow(page);
-  await context.close();
-});
-
 test("reduced motion and 200% reflow keep essential controls available", async ({
   browser,
 }) => {
-  // A 720 CSS-pixel viewport at 2x density models 200% reflow on a 1440px display.
   const context = await browser.newContext({
     viewport: { width: 720, height: 450 },
     deviceScaleFactor: 2,

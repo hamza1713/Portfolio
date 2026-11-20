@@ -24,9 +24,9 @@ describe("project inquiry input", () => {
     name: "Aisha Khan",
     email: "aisha@example.com",
     company: "Example Co",
-    projectType: "RAG knowledge system",
-    budget: "$500 – $1,500",
-    timeline: "This month",
+    projectType: "RAG knowledge system" as const,
+    budget: "$1,500 – $5,000" as const,
+    timeline: "This month" as const,
     details:
       "We need a source-aware support assistant for a collection of product and policy documents.",
     website: "",
@@ -43,6 +43,16 @@ describe("project inquiry input", () => {
 
   it("accepts an inquiry with budget and expected timeline", () => {
     expect(projectInquiryInput.safeParse(validInquiry).success).toBe(true);
+  });
+
+  it("accepts a full-time engineering role inquiry", () => {
+    expect(
+      projectInquiryInput.safeParse({
+        ...validInquiry,
+        projectType: "Full-time GenAI / AI Systems role",
+        budget: "Full-time role / Hiring",
+      }).success
+    ).toBe(true);
   });
 
   it("rejects a submission with an unsupported budget", () => {
@@ -70,8 +80,8 @@ describe("project inquiry input", () => {
     );
     expect(notifyOwnerMock).toHaveBeenCalledWith(
       expect.objectContaining({
-        title: "New project inquiry: RAG knowledge system",
-        content: expect.stringContaining("Budget: $500 – $1,500"),
+        title: "New inquiry: RAG knowledge system",
+        content: expect.stringContaining("Budget / Scope: $1,500 – $5,000"),
       })
     );
   });

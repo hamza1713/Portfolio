@@ -61,7 +61,7 @@ async function runEval() {
   const testCases = [
     { q: "What projects has Hamza built?", expectedKeyword: "FinSight" },
     { q: "What is Hamza's experience with CrewAI?", expectedKeyword: "AI Code Review" },
-    { q: "Can you provide Hamza's contact email?", expectedKeyword: "hamza1713@gmail.com" },
+    { q: "Can you provide Hamza's contact email?", expectedKeyword: "hamza171324@gmail.com" },
     { q: "Does FinSight support role-based access control?", expectedKeyword: "role" },
   ];
 
