@@ -790,14 +790,14 @@ function enforceRateLimit(req, options) {
 // shared/portfolio.ts
 var profile = {
   name: "Hamza Ali",
-  role: "AI Engineer (Full-Stack) \u2014 Python, FastAPI, React & LLM Systems",
-  shortRole: "AI Engineer (Full-Stack)",
-  headline: "AI systems that prove their answers.",
+  role: "Full-Stack AI & LLM Systems Engineer \u2014 Multi-Agent Workflows, Enterprise RAG & MCP",
+  shortRole: "Full-Stack AI & LLM Systems Engineer",
+  headline: "Production AI systems that prove their answers.",
   location: "Lahore, Pakistan \xB7 Open to Remote (UTC+5)",
   availability: "Open to Full-Stack & Forward-Deployed AI Engineer Roles",
   email: "hamza171324@gmail.com",
   github: "https://github.com/hamza1713",
-  linkedin: "https://www.linkedin.com/in/hamza-ali-b9b8b22a6",
+  linkedin: "https://www.linkedin.com/in/hamza-ali-ai/",
   resume: "/assets/Hamza_Ali_Resume_GenAI_Engineer.pdf",
   philosophy: "I spend the time on the unglamorous parts: access control, tests (90 and 690+), and measuring when the model is wrong.",
   introduction: "Full-stack AI engineer building the whole vertical slice: FastAPI backends, React frontends, hybrid retrieval pipelines, MCP tool servers, eval harnesses, and Docker Compose deployments \u2014 ready to partner directly with product and client teams to ship AI into real workflows.",
