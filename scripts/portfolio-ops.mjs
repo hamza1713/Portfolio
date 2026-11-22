@@ -12,7 +12,7 @@ async function runHealthcheck() {
     { name: "FinSight GitHub Repo", url: "https://github.com/hamza1713/Enterprise-RAG-Chatbot-with-Role-Base-Access-Control-" },
     { name: "AI Code Review Agent Repo", url: "https://github.com/hamza1713/AI-Code-Review-Agent" },
     { name: "Factscope AI Repo", url: "https://github.com/hamza1713/Factscope-AI" },
-    { name: "Hamza LinkedIn Profile", url: "https://www.linkedin.com/in/hamza-ali-b9b8b22a6" },
+    { name: "Hamza LinkedIn Profile", url: "https://www.linkedin.com/in/hamza-ali-ai/" },
   ];
 
   for (const item of links) {

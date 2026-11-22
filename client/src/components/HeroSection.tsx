@@ -69,7 +69,7 @@ export function HeroSection() {
             </p>
 
             <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white leading-[1.07]">
-              AI systems that{" "}
+              Production AI systems that{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-neutral-100 to-[#64D8C3]">
                 prove their answers.
               </span>
@@ -80,8 +80,8 @@ export function HeroSection() {
               <HeroWordRotator
                 words={[
                   "access-controlled.",
+                  "production-ready.",
                   "tested at scale.",
-                  "fail-closed.",
                   "measurable.",
                   "workflow-ready.",
                 ]}

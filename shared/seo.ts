@@ -7,7 +7,7 @@ export function getPageMetadata(pathname: string) {
   const project = getProject(path.split("/")[2] ?? "");
   if (project && path === `/projects/${project.slug}`)
     return {
-      title: `${project.title} — ${profile.name} · AI Engineer (Full-Stack)`,
+      title: `${project.title} — ${profile.name} · Full-Stack AI & LLM Systems Engineer`,
       description: project.description,
       image: `/assets/projects/${project.slug}-share.jpg`,
       path,
@@ -15,16 +15,16 @@ export function getPageMetadata(pathname: string) {
     };
   if (path === "/")
     return {
-      title: `${profile.name} — AI Engineer (Full-Stack) · Python, FastAPI, React & LLM Systems`,
+      title: `${profile.name} — Full-Stack AI & LLM Systems Engineer · Multi-Agent Workflows, Enterprise RAG & MCP`,
       description:
-        "Full-stack engineer focused on production AI systems: FastAPI backends, React frontends, 3-layer RBAC RAG, CrewAI Flows agents, MCP servers, 780+ automated tests, and Docker deployment.",
+        "Full-stack AI & LLM systems engineer building production Python, FastAPI, React, hybrid RBAC RAG, CrewAI Flows multi-agent systems, and MCP servers.",
       image: "/assets/og-image.jpg",
       path,
       noindex: false,
     };
   return {
     title: `${path === "/admin" ? "Owner dashboard" : path === "/thank-you" ? "Inquiry received" : "Page not found"} — ${profile.name}`,
-    description: "Hamza Ali — AI Engineer (Full-Stack) portfolio.",
+    description: "Hamza Ali — Full-Stack AI & LLM Systems Engineer portfolio.",
     image: "/assets/og-image.jpg",
     path,
     noindex: true,
