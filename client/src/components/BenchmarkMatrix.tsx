@@ -33,12 +33,12 @@ const BENCHMARKS: Record<
   "code-review": {
     title: "AI Code Review Agent v3.0 — Scoped Regression & CI Verification",
     subtitle:
-      "690+ automated tests across Python 3.10–3.13, a 14-case exact-line regression suite, and 20 frozen Flask PRs — explicitly scoped, not universal real-world accuracy.",
-    scopeBadge: "690+ CI tests + 14-case regression",
+      "750+ automated tests across Python 3.10–3.13, a 14-case exact-line regression suite, and 20 frozen Flask PRs — explicitly scoped, not universal real-world accuracy.",
+    scopeBadge: "750+ CI tests + 14-case regression",
     metrics: [
       {
         label: "Automated Test Suite",
-        value: "690+ Tests",
+        value: "750+ Tests",
         note: "Python 3.10–3.13 CI matrix covering scanners, queue, MCP & API",
       },
       {

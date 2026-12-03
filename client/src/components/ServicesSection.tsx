@@ -44,21 +44,22 @@ export function ServicesSection({
         </p>
       </div>
 
-      {/* Primary Track: Full-Time Full-Stack / Forward-Deployed AI Engineering */}
+      {/* Primary Track: Full-Time AI Engineering & Agent Security */}
       <div className="mt-8 rounded-3xl border border-[#64D8C3]/40 bg-gradient-to-r from-[#0c1220] via-[#0f172a] to-[#64D8C3]/10 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
         <div className="max-w-2xl">
           <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-[#64D8C3] bg-[#64D8C3]/10 border border-[#64D8C3]/30 px-3 py-1 rounded-full mb-3">
             <Briefcase size={13} aria-hidden="true" /> Primary Focus · Full-Time
-            &amp; Forward-Deployed Roles
+            AI Engineering Roles
           </div>
           <h3 className="font-display text-2xl font-bold text-white">
-            Hiring a Full-Stack or Forward-Deployed AI Engineer?
+            Putting AI agents on real company data?
           </h3>
           <p className="mt-2 text-sm text-neutral-300 leading-relaxed m-0">
-            I own the full vertical slice — FastAPI backends, React/TypeScript
-            UIs, hybrid RAG + 3-layer RBAC, CrewAI/MCP agent workflows, 780+
-            automated tests, and Docker Compose deployments — working directly
-            with engineering and client teams remotely (UTC+5).
+            I build the whole slice — TypeScript/FastAPI backends, React
+            UIs, secure MCP servers, role-aware RAG + text-to-SQL, deterministic
+            guardrails before any model runs, and 1,300+ automated tests — for
+            startups, AI-native teams and open-source companies. Remote
+            worldwide (UTC+5) or on-site in Lahore.
           </p>
         </div>
 

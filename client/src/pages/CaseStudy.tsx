@@ -137,13 +137,13 @@ export default function CaseStudy({ slug }: { slug: string }) {
                     src={`${project.image}-800.webp`}
                     srcSet={`${project.image}-480.webp 480w, ${project.image}-800.webp 800w, ${project.image}-1280.webp 1280w`}
                     sizes="(min-width: 1024px) 40vw, 100vw"
-                    alt={`${project.title} narrated walkthrough frame`}
+                    alt={`${project.title} ${project.video ? "narrated walkthrough frame" : "live run preview"}`}
                     width={1280}
                     height={720}
                     fetchPriority="high"
                   />
                   <figcaption className="p-3 bg-[#0c1220]/90 border-t border-white/10 font-mono text-[11px] text-neutral-400 flex items-center justify-between gap-2">
-                    <span>Narrated walkthrough preview</span>
+                    <span>{project.video ? "Narrated walkthrough preview" : "Live run preview"}</span>
                     <a
                       href={project.repository}
                       target="_blank"
@@ -442,18 +442,22 @@ export default function CaseStudy({ slug }: { slug: string }) {
                   </h2>
                 </div>
                 <p className="text-sm text-neutral-400 mb-6">
-                  Watch the narrated system walkthrough below, or clone the
-                  repository to run the complete {project.deploymentModel} setup
-                  and automated test suite locally.
+                  {project.video
+                    ? "Watch the narrated system walkthrough below, or clone the repository"
+                    : "Clone the repository"}{" "}
+                  to run the complete {project.deploymentModel} setup and
+                  automated test suite locally.
                 </p>
 
-                <div className="rounded-2xl border border-white/15 bg-[#0c1220] p-4 sm:p-6 mb-6">
-                  <ProjectVideoEmbed
-                    title={project.title}
-                    videoUrl={project.video}
-                    poster={`${project.image}-1280.webp`}
-                  />
-                </div>
+                {project.video && (
+                  <div className="rounded-2xl border border-white/15 bg-[#0c1220] p-4 sm:p-6 mb-6">
+                    <ProjectVideoEmbed
+                      title={project.title}
+                      videoUrl={project.video}
+                      poster={`${project.image}-1280.webp`}
+                    />
+                  </div>
+                )}
 
                 <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-xl border border-white/10 bg-white/[0.02]">
                   <span className="font-mono text-xs text-neutral-300">

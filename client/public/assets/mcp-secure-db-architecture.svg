@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-labelledby="msd-title">
+  <title id="msd-title">mcp-secure-db: an agent's query passes role check, SQL AST validation and a sandboxed engine before reaching the database; results pass a PII check and the audit log before returning. Any layer can refuse.</title>
+  <defs>
+    <linearGradient id="msd-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d16" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <pattern id="msd-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1e293b" stroke-width="1" stroke-opacity="0.45" />
+    </pattern>
+    <marker id="msd-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7cc4ff" />
+    </marker>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#msd-bg)" />
+  <rect width="800" height="500" fill="url(#msd-grid)" />
+
+  <rect x="28" y="24" width="744" height="452" rx="14" fill="#0c1220" stroke="#24324a" stroke-width="1.5" />
+  <rect x="28" y="24" width="744" height="42" rx="14" fill="#111a2e" />
+  <line x1="28" y1="66" x2="772" y2="66" stroke="#24324a" stroke-width="1" />
+  <text x="50" y="50" font-family="'DM Mono', ui-monospace, monospace" font-size="11" fill="#7cc4ff" letter-spacing="1.2">MCP-SECURE-DB v1.0 // 6 INDEPENDENT GUARDRAIL LAYERS</text>
+  <text x="750" y="50" font-family="'DM Mono', ui-monospace, monospace" font-size="10" fill="#94a3b8" text-anchor="end">NPM · GHCR · HELM</text>
+
+  <g font-family="Inter, 'Segoe UI', sans-serif">
+    <!-- Row 1: request path -->
+    <g transform="translate(50, 92)">
+      <rect width="150" height="150" rx="10" fill="#101829" stroke="#334155" stroke-width="1.2" />
+      <text x="14" y="28" font-family="'DM Mono', ui-monospace, monospace" font-size="10" fill="#94a3b8" letter-spacing="1">CALLER</text>
+      <text x="14" y="54" font-size="15" font-weight="700" fill="#e2e8f0">AI agent</text>
+      <text x="14" y="74" font-size="11.5" fill="#94a3b8">Claude, Cursor or any</text>
+      <text x="14" y="90" font-size="11.5" fill="#94a3b8">MCP client, steered by</text>
+      <text x="14" y="106" font-size="11.5" fill="#94a3b8">untrusted text</text>
+      <text x="14" y="134" font-family="'DM Mono', ui-monospace, monospace" font-size="10" fill="#64748b">stdio · HTTP + OAuth</text>
+    </g>
+
+    <g transform="translate(230, 92)">
+      <rect width="150" height="150" rx="10" fill="#101829" stroke="#334155" stroke-width="1.2" />
+      <rect width="150" height="4" rx="2" fill="#7cc4ff" />
+      <text x="14" y="28" font-family="'DM Mono', ui-monospace, monospace" font-size="10" fill="#7cc4ff" letter-spacing="1">LAYER 1</text>
+      <text x="14" y="54" font-size="15" font-weight="700" fill="#e2e8f0">Role check</text>
+      <text x="14" y="74" font-size="11.5" fill="#94a3b8">Default-deny RBAC:</text>
+      <text x="14" y="90" font-size="11.5" fill="#94a3b8">tools, tables, columns</text>
+      <text x="14" y="106" font-size="11.5" fill="#94a3b8">per role and per agent</text>
+      <text x="14" y="134" font-family="'DM Mono', ui-monospace, monospace" font-size="10" fill="#64748b">policy.yaml</text>
+    </g>
+
+    <g transform="translate(410, 92)">
+      <rect width="150" height="150" rx="10" fill="#101829" stroke="#334155" stroke-width="1.2" />
+      <rect width="150" height="4" rx="2" fill="#7cc4ff" />
+      <text x="14" y="28" font-family="'DM Mono', ui-monospace, monospace" font-size="10" fill="#7cc4ff" letter-spacing="1">LAYER 2</text>
+      <text x="14" y="54" font-size="15" font-weight="700" fill="#e2e8f0">SQL validator</text>
+      <text x="14" y="74" font-size="11.5" fill="#94a3b8">AST allowlists; aliases,</text>
+      <text x="14" y="90" font-size="11.5" fill="#94a3b8">CTEs and views resolved;</text>
+      <text x="14" y="106" font-size="11.5" fill="#94a3b8">SELECT only</text>
+      <text x="14" y="134" font-family="'DM Mono', ui-monospace, monospace" font-size="10" fill="#64748b">no LLM calls</text>
+    </g>
+
+    <g transform="translate(590, 92)">
+      <rect width="150" height="150" rx="10" fill="#101829" stroke="#334155" stroke-width="1.2" />
+      <rect width="150" height="4" rx="2" fill="#7cc4ff" />
+      <text x="14" y="28" font-family="'DM Mono', ui-monospace, monospace" font-size="10" fill="#7cc4ff" letter-spacing="1">LAYERS 3–4</text>
+      <text x="14" y="54" font-size="15" font-weight="700" fill="#e2e8f0">Sandboxed engine</text>
+      <text x="14" y="74" font-size="11.5" fill="#94a3b8">Authorizer + read-only</text>
+      <text x="14" y="90" font-size="11.5" fill="#94a3b8">mode; worker thread</text>
+      <text x="14" y="106" font-size="11.5" fill="#94a3b8">killed at a deadline</text>
+      <text x="14" y="134" font-family="'DM Mono', ui-monospace, monospace" font-size="10" fill="#64748b">LIMIT enforced</text>
+    </g>
+
+    <line x1="200" y1="167" x2="226" y2="167" stroke="#7cc4ff" stroke-width="1.6" marker-end="url(#msd-arrow)" />
+    <line x1="380" y1="167" x2="406" y2="167" stroke="#7cc4ff" stroke-width="1.6" marker-end="url(#msd-arrow)" />
+    <line x1="560" y1="167" x2="586" y2="167" stroke="#7cc4ff" stroke-width="1.6" marker-end="url(#msd-arrow)" />
+    <line x1="665" y1="242" x2="665" y2="280" stroke="#7cc4ff" stroke-width="1.6" marker-end="url(#msd-arrow)" />
+
+    <!-- Row 2: response path (right to left) -->
+    <g transform="translate(590, 284)">
+      <rect width="150" height="120" rx="10" fill="#0f1d2b" stroke="#2b4560" stroke-width="1.2" />
+      <ellipse cx="28" cy="34" rx="14" ry="5" fill="none" stroke="#7cc4ff" stroke-width="1.3" />
+      <path d="M14 34 v20 a14 5 0 0 0 28 0 v-20" fill="none" stroke="#7cc4ff" stroke-width="1.3" />
+      <text x="52" y="40" font-size="15" font-weight="700" fill="#e2e8f0">Database</text>
+      <text x="14" y="80" font-size="11.5" fill="#94a3b8">SQLite worker or</text>
+      <text x="14" y="96" font-size="11.5" fill="#94a3b8">PostgreSQL read-only</text>
+      <text x="14" y="112" font-size="11.5" fill="#94a3b8">transactions</text>
+    </g>
+
+    <g transform="translate(410, 284)">
+      <rect width="150" height="120" rx="10" fill="#101829" stroke="#334155" stroke-width="1.2" />
+      <rect width="150" height="4" rx="2" fill="#7cc4ff" />
+      <text x="14" y="28" font-family="'DM Mono', ui-monospace, monospace" font-size="10" fill="#7cc4ff" letter-spacing="1">LAYER 5</text>
+      <text x="14" y="54" font-size="15" font-weight="700" fill="#e2e8f0">Result check</text>
+      <text x="14" y="74" font-size="11.5" fill="#94a3b8">PII scan and masking;</text>
+      <text x="14" y="90" font-size="11.5" fill="#94a3b8">injection scan; rows</text>
+      <text x="14" y="106" font-size="11.5" fill="#94a3b8">tagged untrusted</text>
+    </g>
+
+    <g transform="translate(230, 284)">
+      <rect width="150" height="120" rx="10" fill="#101829" stroke="#334155" stroke-width="1.2" />
+      <rect width="150" height="4" rx="2" fill="#7cc4ff" />
+      <text x="14" y="28" font-family="'DM Mono', ui-monospace, monospace" font-size="10" fill="#7cc4ff" letter-spacing="1">LAYER 6</text>
+      <text x="14" y="54" font-size="15" font-weight="700" fill="#e2e8f0">Budgets + audit</text>
+      <text x="14" y="74" font-size="11.5" fill="#94a3b8">Rate limits (opt. Redis);</text>
+      <text x="14" y="90" font-size="11.5" fill="#94a3b8">hash-chained log,</text>
+      <text x="14" y="106" font-size="11.5" fill="#94a3b8">verifiable from CLI</text>
+    </g>
+
+    <g transform="translate(50, 284)">
+      <rect width="150" height="120" rx="10" fill="#101829" stroke="#334155" stroke-width="1.2" stroke-dasharray="4 3" />
+      <text x="14" y="28" font-family="'DM Mono', ui-monospace, monospace" font-size="10" fill="#94a3b8" letter-spacing="1">RESPONSE</text>
+      <text x="14" y="54" font-size="15" font-weight="700" fill="#e2e8f0">Back to agent</text>
+      <text x="14" y="74" font-size="11.5" fill="#94a3b8">Only rows the role</text>
+      <text x="14" y="90" font-size="11.5" fill="#94a3b8">may see, marked as</text>
+      <text x="14" y="106" font-size="11.5" fill="#94a3b8">data, not instructions</text>
+    </g>
+
+    <line x1="590" y1="344" x2="564" y2="344" stroke="#7cc4ff" stroke-width="1.6" marker-end="url(#msd-arrow)" />
+    <line x1="410" y1="344" x2="384" y2="344" stroke="#7cc4ff" stroke-width="1.6" marker-end="url(#msd-arrow)" />
+    <line x1="230" y1="344" x2="204" y2="344" stroke="#7cc4ff" stroke-width="1.6" marker-end="url(#msd-arrow)" />
+
+    <!-- Deny path -->
+    <rect x="50" y="420" width="690" height="36" rx="8" fill="#2a1216" stroke="#7f2d35" stroke-width="1" />
+    <text x="66" y="443" font-family="'DM Mono', ui-monospace, monospace" font-size="11" fill="#ff9b94">DENY PATH</text>
+    <text x="150" y="443" font-size="12" fill="#f3c4c0">Any layer can refuse on its own: the request stops, the reason is returned, and the attempt is audited.</text>
+  </g>
+</svg>

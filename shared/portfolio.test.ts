@@ -9,6 +9,14 @@ import {
 import { getPageMetadata, publicRoutes } from "./seo";
 
 describe("guided architecture scenarios", () => {
+  it("shows mcp-secure-db blocking writes and PII aliasing", () => {
+    const project = getProject("mcp-secure-db")!;
+    expect(projects[0].slug).toBe("mcp-secure-db");
+    expect(getScenario(project, "blocked-drop").status).toBe("blocked");
+    expect(getScenario(project, "blocked-pii-cte").status).toBe("blocked");
+    expect(getScenario(project, "allowed-aggregate").status).toBe("success");
+  });
+
   it("stops restricted requests at the access boundary", () => {
     const restricted = getScenario(getProject("finsight")!, "restricted");
     expect(restricted.status).toBe("blocked");
@@ -52,13 +60,14 @@ describe("guided architecture scenarios", () => {
 });
 
 describe("public page discovery", () => {
-  it("assigns unique titles and images to the four public routes", () => {
+  it("assigns unique titles and images to every public route", () => {
+    const routeCount = projects.length + 1;
     expect(
       new Set(publicRoutes.map(path => getPageMetadata(path).title)).size
-    ).toBe(4);
+    ).toBe(routeCount);
     expect(
       new Set(publicRoutes.map(path => getPageMetadata(path).image)).size
-    ).toBe(4);
+    ).toBe(routeCount);
     expect(publicRoutes.every(path => !getPageMetadata(path).noindex)).toBe(
       true
     );

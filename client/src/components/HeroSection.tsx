@@ -15,9 +15,15 @@ import { HeroWordRotator } from "./HeroWordRotator";
 
 const proofRows = [
   {
+    slug: "mcp-secure-db",
+    title: "mcp-secure-db (on npm)",
+    metric: "547 tests · 6 independent layers · OWASP MCP Top 10 mapped",
+    detail: "Default-deny RBAC · SQL AST validation · sandbox · PII guard · audit log",
+  },
+  {
     slug: "ai-code-review-agent",
     title: "AI Code Review Agent",
-    metric: "690+ tests (Py 3.10–3.13) · 14-case regression suite",
+    metric: "750+ tests (Py 3.10–3.13) · 14-case regression suite",
     detail: "CrewAI Flows · Semgrep/Bandit/AST · 8 MCP tools · 15 slash cmds",
   },
   {
@@ -25,12 +31,6 @@ const proofRows = [
     title: "FinSight Enterprise RAG",
     metric: "90 automated tests · 0.93 RBAC · <20ms Redis cache",
     detail: "3-layer RBAC · ChromaDB + FTS5 RRF · DuckDB SQL sandbox",
-  },
-  {
-    slug: "factscope-ai",
-    title: "Factscope AI (Web + Electron)",
-    metric: "3-tier Gemini failover · 24h normalized cache",
-    detail: "Atomic claim extraction · Google Search grounding · Electron 36",
   },
 ];
 
@@ -69,21 +69,21 @@ export function HeroSection() {
             </p>
 
             <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white leading-[1.07]">
-              Production AI systems that{" "}
+              Guardrails that let AI agents{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-neutral-100 to-[#64D8C3]">
-                prove their answers.
+                work on real company data.
               </span>
             </h1>
 
             <p className="mt-4 flex flex-wrap items-center gap-x-1.5 font-mono text-xs sm:text-sm text-neutral-400">
-              <span>I build the whole stack so production AI stays</span>
+              <span>Enforced in code before any model runs, so agents stay</span>
               <HeroWordRotator
                 words={[
-                  "access-controlled.",
-                  "production-ready.",
-                  "tested at scale.",
-                  "measurable.",
-                  "workflow-ready.",
+                  "read-only.",
+                  "role-aware.",
+                  "PII-safe.",
+                  "audited.",
+                  "tested.",
                 ]}
               />
             </p>
@@ -164,7 +164,7 @@ export function HeroSection() {
                   <Terminal size={14} aria-hidden="true" /> Engineering Snapshot
                 </span>
                 <span className="font-mono text-[11px] text-neutral-400">
-                  780+ Automated Tests
+                  1,300+ Automated Tests
                 </span>
               </div>
 
@@ -214,10 +214,10 @@ export function HeroSection() {
           <dl className="grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
             <div>
               <dd className="font-display text-2xl sm:text-3xl font-bold text-white">
-                690+ Tests
+                547 Tests
               </dd>
               <dt className="mt-1 text-xs text-neutral-400">
-                AI Code Review CI matrix (Py 3.10–3.13) + 14-case regression
+                mcp-secure-db: 6 guardrail layers, bypass &amp; red-team cases; on npm
               </dt>
             </div>
             <div>

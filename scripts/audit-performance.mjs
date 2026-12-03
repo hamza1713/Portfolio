@@ -3,6 +3,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 const origin = process.env.PREVIEW_URL || "http://localhost:3000";
 const routes = [
   "/",
+  "/projects/mcp-secure-db",
   "/projects/finsight",
   "/projects/ai-code-review-agent",
   "/projects/factscope-ai",

@@ -24,7 +24,9 @@ export function sanitizePortfolioHistory(messages: PortfolioChatMessage[]) {
 
 export function getFallbackPortfolioAnswer(question: string): string {
   const q = question.toLowerCase();
-  const project = q.includes("finsight")
+  const project = /mcp-secure-db|secure.?db|database|sql|guardrail|agent security/.test(q)
+    ? getProject("mcp-secure-db")
+    : q.includes("finsight")
     ? getProject("finsight")
     : /code.?review|pr review|pull request|semgrep|mcp/.test(q)
       ? getProject("ai-code-review-agent")
@@ -38,14 +40,14 @@ export function getFallbackPortfolioAnswer(question: string): string {
   if (/experience|background|education|intern|university|ats|noaa/.test(q))
     return `${profile.biography} ${profile.experience}`;
   if (/role|full.?time|job|hire|service|consult|pricing|cost|work with/.test(q))
-    return `Hamza is primarily open to full-time Full-Stack AI and Forward-Deployed AI Engineer roles (remote), working directly with product and client teams, plus selective consulting in ${services.map(s => s.title).join(", ")}. Share role details or project scope via the [contact form](/#contact) or email ${profile.email}.`;
+    return `Hamza is primarily open to full-time AI Engineer and agent-security roles at startups, AI-native teams and open-source companies (remote worldwide from UTC+5, or on-site in Lahore), plus selective consulting in ${services.map(s => s.title).join(", ")}. Share role details or project scope via the [contact form](/#contact) or email ${profile.email}.`;
   if (/docker|deploy|live demo|host/.test(q))
     return `FinSight and AI Code Review Agent are packaged as full self-hosted Docker Compose stacks (FastAPI, vector/SQL stores, Redis, hardened containers) rather than ephemeral serverless sandboxes. You can inspect their narrated walkthroughs, interactive scenarios, and Docker Compose setups in each [case study](/#work).`;
   if (/rag|retrieval|knowledge|rbac/.test(q))
     return `FinSight enforces 3-layer RBAC (0.93 security score, zero metadata-filter violations) before hybrid RAG retrieval (ChromaDB + SQLite FTS5 RRF + Cohere reranking) and sandboxed DuckDB SQL analytics (90 automated tests, 0.84 quota-free / 0.894 RAGAS answer relevancy, < 20ms Redis cache replay). Explore the [FinSight case study](/projects/finsight).`;
   if (/agent|crew|langchain|workflow/.test(q))
-    return `The [AI Code Review Agent](/projects/ai-code-review-agent) runs zero-token Semgrep, Bandit, Ruff, and AST checks first, then a 3-agent CrewAI Flows crew merged by a plain-code reconciler, backed by 690+ tests (Python 3.10–3.13), 8 MCP tools, 15 RBAC PR slash commands, and SARIF 2.1.0.`;
+    return `The [AI Code Review Agent](/projects/ai-code-review-agent) runs zero-token Semgrep, Bandit, Ruff, and AST checks first, then a 3-agent CrewAI Flows crew merged by a plain-code reconciler, backed by 750+ tests (Python 3.10–3.13), 8 MCP tools, 15 RBAC PR slash commands, and SARIF 2.1.0.`;
   if (/stack|technolog|tools|python/.test(q))
     return `The featured platforms use ${Array.from(new Set(projects.flatMap(p => p.stack))).join(", ")}. Each case study documents the exact architectural trade-offs.`;
-  return `${profile.name} is an AI Engineer (Full-Stack) building production Python, FastAPI, React, and LLM systems with 780+ automated tests across FinSight and AI Code Review Agent. Explore the [flagship work](/#work) or email ${profile.email}.`;
+  return `${profile.name} is an AI Engineer (Full-Stack) building production Python, FastAPI, React, and LLM systems with 1,300+ automated tests across FinSight and AI Code Review Agent. Explore the [flagship work](/#work) or email ${profile.email}.`;
 }

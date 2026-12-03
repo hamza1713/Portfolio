@@ -13,6 +13,7 @@ import {
   MessageSquare,
   Search,
   Server,
+  ShieldCheck,
   Target,
   User,
   Workflow,
@@ -134,6 +135,20 @@ export function CommandPalette() {
             </Command.Empty>
 
             <Command.Group heading="Flagship Case Studies">
+              <Command.Item
+                onSelect={() => handleNavigate("/projects/mcp-secure-db")}
+                className="cmd-item"
+              >
+                <ShieldCheck size={16} aria-hidden="true" />
+                <div className="cmd-item-info">
+                  <span className="cmd-item-title">mcp-secure-db</span>
+                  <span className="cmd-item-desc">
+                    Agent &amp; MCP security gateway · 6 layers · 547 tests
+                  </span>
+                </div>
+                <ArrowRight size={14} className="cmd-item-arrow" />
+              </Command.Item>
+
               <Command.Item
                 onSelect={() =>
                   handleNavigate("/projects/ai-code-review-agent")

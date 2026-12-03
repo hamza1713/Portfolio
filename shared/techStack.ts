@@ -63,12 +63,15 @@ export const TECH_STACK: TechItem[] = [
     name: "Model Context Protocol (MCP)",
     category: "ai-agents",
     categoryLabel: "Open Protocol",
-    role: "8-Tool Stdio MCP Server",
+    role: "Secure MCP Gateway & 8-Tool MCP Server",
     description:
-      "Exposes SAST scans, governance rules, Tree-Sitter impacted callers, semantic context, team memory, and test generation to Claude Code & Cursor.",
+      "mcp-secure-db puts 6 independent guardrails between MCP clients and SQL databases; AI Code Review Agent exposes SAST scans, governance rules, Tree-Sitter impacted callers and test generation to Claude Code & Cursor.",
     brandColor: "#D97706",
     experienceLevel: "Production",
-    projects: [{ name: "AI Code Review Agent", slug: "ai-code-review-agent" }],
+    projects: [
+      { name: "mcp-secure-db", slug: "mcp-secure-db" },
+      { name: "AI Code Review Agent", slug: "ai-code-review-agent" },
+    ],
   },
   {
     id: "ragas",
@@ -217,6 +220,7 @@ export const TECH_STACK: TechItem[] = [
     brandColor: "#2496ED",
     experienceLevel: "Production",
     projects: [
+      { name: "mcp-secure-db", slug: "mcp-secure-db" },
       { name: "AI Code Review Agent", slug: "ai-code-review-agent" },
       { name: "FinSight", slug: "finsight" },
     ],

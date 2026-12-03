@@ -806,6 +806,9 @@
 .accent-teal {
   --project-accent: #64d8c3;
 }
+.accent-sky {
+  --project-accent: #7cc4ff;
+}
 .lab-section {
   border-top: 1px solid var(--border);
 }

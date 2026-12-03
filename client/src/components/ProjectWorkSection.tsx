@@ -21,11 +21,22 @@ const PROJECT_META: Record<
     highlights: string[];
   }
 > = {
+  "mcp-secure-db": {
+    badge: "Flagship · Agent & MCP Security",
+    icon: ShieldCheck,
+    highlights: [
+      "Lets AI agents query a database read-only over MCP, behind 6 independent layers",
+      "Default-deny RBAC per role and per agent identity, with custom roles in policy.yaml",
+      "SQL AST validation resolves aliases, CTEs and views before checking columns",
+      "PII blocked in the query, the engine and the results; human approval via OIDC",
+      "547 tests incl. bypass, fuzz & red-team cases · published on npm, GHCR & Helm",
+    ],
+  },
   "ai-code-review-agent": {
-    badge: "Flagship · Multi-Agent PR Review",
+    badge: "Multi-Agent PR Review · 8 MCP Tools",
     icon: Bot,
     highlights: [
-      "690+ automated tests on Python 3.10–3.13 CI matrix + 14-case exact-line regression suite",
+      "750+ automated tests on Python 3.10–3.13 CI matrix + 14-case exact-line regression suite",
       "Zero-token pre-scans: Semgrep, Bandit, Ruff, AST constant folder & call-graph index",
       "Parallel 3-agent CrewAI Flows crew + plain-code deterministic reconciler",
       "15 PR slash commands with author-association RBAC & 8-tool MCP server",
@@ -117,12 +128,14 @@ function ProjectCard({
 
         {/* Narrated walkthrough trigger */}
         <div className="absolute bottom-3 right-3">
-          <ProjectVideoEmbed
-            title={project.title}
-            videoUrl={project.video}
-            poster={`${project.image}-1280.webp`}
-            compact
-          />
+          {project.video && (
+            <ProjectVideoEmbed
+              title={project.title}
+              videoUrl={project.video}
+              poster={`${project.image}-1280.webp`}
+              compact
+            />
+          )}
         </div>
       </div>
 
@@ -291,7 +304,7 @@ export function ProjectWorkSection() {
           <span className="text-neutral-500">]</span>
         </p>
         <h2 className="font-display text-3xl md:text-4xl xl:text-[2.6rem] font-bold tracking-tight text-white max-w-3xl">
-          Three end-to-end AI platforms,{" "}
+          Four end-to-end AI systems,{" "}
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#64D8C3] to-[#80E5D3]">
             built for real failure modes.
           </span>
@@ -310,7 +323,11 @@ export function ProjectWorkSection() {
             key={project.slug}
             project={project}
             index={i}
-            featured={i === 0}
+            featured={
+              i === 0 ||
+              // widen a last card that would otherwise sit alone in its row
+              (projects.length % 2 === 0 && i === projects.length - 1)
+            }
           />
         ))}
       </div>

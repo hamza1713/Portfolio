@@ -68,8 +68,8 @@ export function StoryExperienceSection() {
             </p>
             <p className="text-xs sm:text-sm text-neutral-200 leading-relaxed m-0">
               Every system ships with clear access boundaries, reproducible
-              Docker Compose packaging, automated regression tests (90 &amp;
-              690+), and honest measurement of where models fail.
+              Docker Compose packaging, automated regression tests (547, 750+
+              &amp; 90), and honest measurement of where models fail.
             </p>
           </div>
 
