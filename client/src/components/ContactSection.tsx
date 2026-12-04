@@ -92,10 +92,10 @@ export function ContactSection({ projectType }: { projectType: ProjectType }) {
             </p>
 
             <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed mt-4">
-              Open to full-time remote Full-Stack AI and Forward-Deployed AI
-              Engineer roles working directly with product or client teams, as
-              well as selective consulting on RAG, multi-agent pipelines, and
-              evaluation harnesses.
+              Open to full-time AI Engineer roles (agents, RAG, MCP) at
+              startups, AI-native teams and open-source companies (remote
+              worldwide or on-site in Lahore), plus selective consulting on
+              secure MCP servers, role-aware RAG and evaluation harnesses.
             </p>
 
             <div className="mt-5 pt-4 border-t border-white/10 flex items-center gap-2">

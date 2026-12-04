@@ -4,7 +4,7 @@
   "routes": [
     { "src": "/api(?:/(.*))?", "dest": "/api" },
     {
-      "src": "/projects/(finsight|ai-code-review-agent|factscope-ai)/?",
+      "src": "/projects/(mcp-secure-db|finsight|ai-code-review-agent|factscope-ai)/?",
       "dest": "/projects/$1.html"
     },
     {

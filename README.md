@@ -28,7 +28,7 @@ npm run test:browser
 
 Install the Chromium test browser with `npx playwright install chromium` if no browser is available. The browser suite starts a local production server and mocks API responses for interaction testing. An existing Chromium executable can be supplied using `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`.
 
-For a review preview, set `NODE_ENV=production` and run `npm start`. The build generates contentful HTML for `/` and `/projects/finsight`, `/projects/ai-code-review-agent`, `/projects/factscope-ai`. Unknown routes return HTTP 404. `/admin` and `/thank-you` use the client app and are excluded from indexing.
+For a review preview, set `NODE_ENV=production` and run `npm start`. The build generates contentful HTML for `/` and `/projects/mcp-secure-db`, `/projects/finsight`, `/projects/ai-code-review-agent`, `/projects/factscope-ai`. Unknown routes return HTTP 404. `/admin` and `/thank-you` use the client app and are excluded from indexing.
 
 Set `SITE_URL` or the Vercel production-domain variable before release. Booking and telemetry remain optional. See [release checks](docs/RELEASE-CHECKS.md) for storage, owner authentication, performance, preview deployment, and measurement details.
 

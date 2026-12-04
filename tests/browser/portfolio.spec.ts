@@ -3,6 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 
 const routes = [
   "/",
+  "/projects/mcp-secure-db",
   "/projects/finsight",
   "/projects/ai-code-review-agent",
   "/projects/factscope-ai",
@@ -89,7 +90,7 @@ test("case-study links, TOC anchors, refresh, back, and unknown URLs", async ({
   await expect(page.locator("#architecture")).toBeAttached();
   await page.goBack();
   await expect(page.locator("h1")).toContainText(
-    "AI systems that prove their answers"
+    "safe on real company data"
   );
   for (const route of routes) {
     const response = await request.get(route);

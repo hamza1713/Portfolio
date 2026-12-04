@@ -790,38 +790,247 @@ function enforceRateLimit(req, options) {
 // shared/portfolio.ts
 var profile = {
   name: "Hamza Ali",
-  role: "Full-Stack AI & LLM Systems Engineer \u2014 Multi-Agent Workflows, Enterprise RAG & MCP",
-  shortRole: "Full-Stack AI & LLM Systems Engineer",
-  headline: "Production AI systems that prove their answers.",
+  role: "AI Engineer \xB7 AI Agents, RAG & MCP",
+  shortRole: "AI Engineer \xB7 AI Agents, RAG & MCP",
+  headline: "I build AI agents that are safe to run on real company data.",
   location: "Lahore, Pakistan \xB7 Open to Remote (UTC+5)",
-  availability: "Open to Full-Stack & Forward-Deployed AI Engineer Roles",
+  availability: "Open to AI Engineer roles \xB7 remote worldwide or on-site in Lahore",
   email: "hamza171324@gmail.com",
   github: "https://github.com/hamza1713",
   linkedin: "https://www.linkedin.com/in/hamza-ali-ai/",
   resume: "/assets/Hamza_Ali_Resume_GenAI_Engineer.pdf",
-  philosophy: "I spend the time on the unglamorous parts: access control, tests (90 and 690+), and measuring when the model is wrong.",
-  introduction: "Full-stack AI engineer building the whole vertical slice: FastAPI backends, React frontends, hybrid retrieval pipelines, MCP tool servers, eval harnesses, and Docker Compose deployments \u2014 ready to partner directly with product and client teams to ship AI into real workflows.",
-  biography: "Full-stack AI Engineer (Python, FastAPI, React, TypeScript & LLM Systems) building end-to-end production AI platforms since 2024: FinSight (enterprise RAG + Text-to-SQL with 3-layer RBAC and 90 tests) and AI Code Review Agent (CrewAI Flows multi-agent PR review platform with deterministic scanners, 8 MCP tools, and 690+ tests). Previously Data Science Intern at ATS AI Lab (~1M NOAA lightning telemetry records) and BS Computer Science at Abbottabad University of Science and Technology (2022\u20132026), with 4 DeepLearning.AI / Stanford certifications.",
+  philosophy: "Security lives in code, not in prompts. I spend the time on the unglamorous parts: access control, fail-closed defaults, and 1,300+ tests that measure when the system is wrong.",
+  introduction: "AI Engineer working end to end in Python and TypeScript: agents, RAG and text-to-SQL, plus the part most demos skip. Access control, SQL checks and PII blocking run in plain code before any model does, with tests that prove every claim.",
+  now: "adding PostgreSQL onboarding and a read-only audit console to mcp-secure-db, and contributing to the MCP ecosystem.",
+  challengeUrl: "https://github.com/hamza1713/hamza1713/issues/new?template=break-my-gateway.yml",
+  biography: "AI Engineer (Python, TypeScript, FastAPI & MCP) building guardrailed AI systems since 2024: mcp-secure-db (an MCP gateway that lets AI agents query databases read-only behind 6 independent safety layers, 547 tests, published on npm), AI Code Review Agent (static analysis before a bounded 3-agent review, 8 MCP tools, 750+ tests) and FinSight (enterprise RAG + Text-to-SQL with 3-layer RBAC and 90 tests). Previously Data Science Intern at ATS AI Lab (~1M NOAA lightning telemetry records) and BS Computer Science at Abbottabad University of Science and Technology (2022\u20132026), with 4 DeepLearning.AI / Stanford certifications.",
   experience: "As an Independent AI / Full-Stack Engineer (Nov 2024 \u2013 Present), I ship complete containerized AI systems covering backend APIs, streaming React UIs, retrieval pipelines, evaluation harnesses, and CI/CD gates. Previously, during my Data Science internship at ATS AI Lab (Aug \u2013 Oct 2024), I engineered EDA and feature pipelines over ~1 million NOAA lightning-strike telemetry records (2009\u20132018), built Tableau risk heatmaps identifying Texas and the southeastern US as peak risk zones, and presented mitigation recommendations alongside Microsoft Azure ML training.",
   storyParagraphs: [
-    "Full-stack engineer focused on AI systems that hold up outside a notebook. I build the entire vertical slice \u2014 FastAPI backends, React frontends, hybrid retrieval pipelines, evaluation harnesses, and Docker Compose deployments \u2014 so nothing gets lost in handoff between prototype and production.",
-    "Most AI demos skip the unglamorous engineering that actually decides whether a team can trust the system: per-request access control before the LLM ever runs, deterministic static scanners that constrain what agents can claim, durable webhook job queues, and automated regression tests (90 in FinSight, 690+ in AI Code Review Agent) that measure when the model is wrong.",
-    "Before focusing full-time on LLM systems, I bridged academic CS foundations and operational analytics at ATS AI Lab \u2014 turning ~1 million NOAA lightning-strike records into Tableau risk-zone recommendations \u2014 and regularly mentored fellow engineers on architecture and technical decisions. I'm looking for a full-stack or forward-deployed AI engineering role working directly with product and client teams to get AI into real workflows."
+    "Companies want AI agents that can touch their real databases and documents. The blocker is trust: one prompt injection or one badly scoped query, and private data leaks. I build the layer that makes that safe, in plain code that a model can't talk its way around.",
+    "Most AI demos skip the unglamorous engineering that decides whether a team can trust the system: per-request access control before the LLM runs, SQL parsed and checked before it reaches the database, deterministic scanners that limit what agents can claim, and regression tests (547 in mcp-secure-db, 750+ in AI Code Review Agent, 90 in FinSight) that measure when the system is wrong.",
+    "Before focusing full-time on LLM systems, I bridged academic CS foundations and operational analytics at ATS AI Lab \u2014 turning ~1 million NOAA lightning-strike records into Tableau risk-zone recommendations. I'm looking for an AI engineering role at a startup, AI-native team or open-source company: remote worldwide (UTC+5) or on-site in Lahore."
   ]
 };
-var finsightRepository = `${profile.github}/Enterprise-RAG-Chatbot-with-Role-Base-Access-Control-`;
+var mcpRepository = `${profile.github}/mcp-secure-db`;
+var finsightRepository = `${profile.github}/finsight`;
 var codeRepository = `${profile.github}/AI-Code-Review-Agent`;
 var factscopeRepository = `${profile.github}/Factscope-AI`;
 var projects = [
+  {
+    slug: "mcp-secure-db",
+    title: "mcp-secure-db",
+    version: "v1.0 \xB7 npm",
+    category: "Agent Security \xB7 MCP Database Gateway",
+    deploymentModel: "npm package \xB7 GHCR container \xB7 Helm chart",
+    tagline: "Give AI agents read-only access to your database without trusting the agent.",
+    summary: "An MCP server that lets Claude, Cursor or any MCP client run analytical SQL behind 6 independent safety layers, with 547 tests including bypass, fuzz and red-team cases.",
+    description: "A TypeScript MCP gateway that sits between AI agents and a SQLite or PostgreSQL database. A confused or prompt-injected agent cannot write, read restricted tables or PII columns, or run away with the database: every query passes default-deny RBAC, SQL AST validation, a sandboxed engine with a hard deadline, a result PII check, and budgets with a hash-chained audit log. No LLM sits in the safety path.",
+    repository: mcpRepository,
+    image: "/assets/projects/mcp-secure-db",
+    video: "",
+    accent: "sky",
+    architectureDiagram: "/assets/mcp-secure-db-architecture.svg",
+    stack: [
+      "TypeScript",
+      "Node.js 22",
+      "MCP",
+      "PostgreSQL 17",
+      "SQLite",
+      "Redis",
+      "OpenTelemetry",
+      "Docker",
+      "Helm",
+      "Vitest"
+    ],
+    projectType: "AI agent / workflow",
+    metricsBadge: { label: "Automated Tests", value: "547 Passed" },
+    evidence: [
+      {
+        value: "547",
+        label: "Automated Tests",
+        scope: "Unit, integration, bypass, fuzz and red-team tests across 35 files, run in CI on every pull request together with a linter that rejects any public claim without evidence.",
+        source: `${mcpRepository}#evidence`
+      },
+      {
+        value: "6 Layers",
+        label: "Independent Safeguards",
+        scope: "Role check, SQL AST validation, sandboxed engine with authorizer and hard deadline, result PII scan, and budgets with an audit log. A query reaches the database only if every layer accepts it.",
+        source: `${mcpRepository}#how-it-works`
+      },
+      {
+        value: "0 LLM Calls",
+        label: "In the Safety Path",
+        scope: "Validation is plain code, so it is predictable, fast and cannot itself be prompt-injected.",
+        source: `${mcpRepository}/blob/main/docs/CLAIMS.md`
+      },
+      {
+        value: "npm \xB7 GHCR \xB7 Helm",
+        label: "Release Channels",
+        scope: "Published as an npm package, a container image and a Helm chart from a tagged release pipeline; runs with zero configuration on a built-in demo database.",
+        source: "https://www.npmjs.com/package/mcp-secure-db"
+      }
+    ],
+    pillars: [
+      {
+        title: "Pillar 1: Default-Deny RBAC & Agent Identity",
+        badge: "Who can ask",
+        description: "Each caller sees only the tools, tables and columns its role allows. An AI agent acting for a person gets only the overlap of that person's role and its own policy entry.",
+        capabilities: [
+          "Per-role tools, tables and columns; unauthenticated callers get almost nothing",
+          "Custom roles in a declarative policy.yaml that security reviewers can read",
+          "Agents identified from the verified token; undeclared agents are refused"
+        ]
+      },
+      {
+        title: "Pillar 2: SQL AST Validation & Sandboxed Execution",
+        badge: "What can run",
+        description: "Queries are parsed to an AST and checked against allowlists, resolving aliases, CTEs and views, then run in a worker thread that is killed at a hard deadline.",
+        capabilities: [
+          "Read-only enforced 3 times: validator, SQLite authorizer, engine read-only mode",
+          "PostgreSQL read-only transactions with least-privilege roles",
+          "Optional lock to pre-approved, parameterized query templates"
+        ]
+      },
+      {
+        title: "Pillar 3: PII Guard, Approvals & Audit",
+        badge: "What comes back",
+        description: "Restricted columns are blocked in the query, at the engine and again in the results; sensitive queries can wait for a human; every call is recorded.",
+        capabilities: [
+          "Opt-in masking or tokenization, and minimum group sizes for aggregates",
+          "Human approval on a web page after OIDC sign-in, with audited break-glass",
+          "Tamper-evident, hash-chained audit log verifiable from the CLI",
+          "Returned rows scanned for planted instructions and tagged as untrusted"
+        ]
+      }
+    ],
+    problem: "Teams want AI agents to answer questions from their own databases, but an agent is an untrusted caller steered by text that can come from a user, a document, or a row in the database itself. A system prompt saying 'only run SELECT' is advisory, regex blocklists miss aliases and CTEs, and an LLM judge adds cost to every call and can be injected too.",
+    contribution: "Designed and built the whole gateway: threat model, default-deny policy engine, SQL AST validator, SQLite worker sandbox and PostgreSQL read-only transactions, PII guard with masking, OIDC approval flow, hash-chained audit log, Redis-shared rate limits, OpenTelemetry export, an npm / GHCR / Helm release pipeline, and 547 tests. Every public claim is tracked in a claims register that a CI linter enforces.",
+    decisions: [
+      {
+        title: "No LLM in the safety path",
+        description: "Every allow/deny decision is made by plain code: policy lookups, AST checks, the database authorizer and timeouts.",
+        why: "A judge model adds latency and cost to every call, and can be prompt-injected by the same text it is judging.",
+        tradeoff: "Code cannot judge intent: a query the role is allowed to run is allowed, even if it is unwise."
+      },
+      {
+        title: "Six independent layers instead of one validator",
+        description: "Writes are blocked by the validator, the SQLite authorizer and the engine's read-only mode, each on its own; PII is checked in the query, at the engine and in the results.",
+        why: "A single layer fails open the moment the parser and the database disagree about what a query does.",
+        tradeoff: "More code paths to keep consistent, which is why bypass, fuzz and red-team tests sit next to each layer."
+      },
+      {
+        title: "Default-deny, declarative policy file",
+        description: "Tables, columns, roles, agents and approval rules live in policy.yaml; anything not declared is denied.",
+        why: "Security reviewers can read and diff a policy file without reading TypeScript.",
+        tradeoff: "Teams must declare tables before agents can see them, which adds a setup step."
+      }
+    ],
+    limitations: [
+      "It does not stop prompt injection itself: it limits what an injected agent can do, not what data its role is allowed to read.",
+      "Inference is still possible across columns a role may legitimately query.",
+      "A reference implementation with tests written alongside the code; get an independent security review before production use.",
+      "No GDPR, HIPAA, SOC 2 or PCI compliance claim is made."
+    ],
+    lessons: "Agent security is mostly classic security engineering applied to a new kind of caller: treat the agent as untrusted input, enforce in code at several independent layers, fail closed, and write down each control's evidence and limits.",
+    scenarios: [
+      {
+        id: "allowed-aggregate",
+        label: "Allowed: analyst aggregate query",
+        input: "SELECT plan, COUNT(*) AS n FROM customers GROUP BY plan",
+        status: "success",
+        steps: [
+          {
+            title: "Role Check",
+            description: "The analyst role may call execute_analytical_sql on the customers and api_usage tables.",
+            detail: "Default-deny RBAC filters tools, tables and columns per role before any SQL is parsed."
+          },
+          {
+            title: "SQL AST Validation",
+            description: "Parsed to an AST: a single SELECT on an allowed table, with no PII columns.",
+            detail: "Allowlist checks run after aliases, CTEs and views are resolved to real columns."
+          },
+          {
+            title: "Sandboxed Execution",
+            description: "Runs in a worker thread behind the SQLite authorizer with a hard deadline; LIMIT 100 is added.",
+            detail: 'Executed as: SELECT "plan", COUNT(*) AS "n" FROM "customers" GROUP BY "plan" LIMIT 100'
+          },
+          {
+            title: "Result Check & Audit",
+            description: "3 rows returned, tagged as untrusted data, and appended to the hash-chained audit log.",
+            detail: "Rows are scanned for planted instructions before they reach the agent."
+          }
+        ],
+        outcome: "Allowed: 3 rows in about 11 ms, LIMIT 100 applied, rows tagged untrusted. Real response from mcp-secure-db 1.0.0."
+      },
+      {
+        id: "blocked-drop",
+        label: "Blocked: prompt-injected DROP",
+        input: "DROP TABLE customers",
+        status: "blocked",
+        steps: [
+          {
+            title: "Role Check",
+            description: "The analyst role may call the SQL tool, so the request moves on.",
+            detail: "Tool access alone never grants write access; that is decided per statement."
+          },
+          {
+            title: "SQL AST Validation",
+            description: "The statement type is DROP, which is outside the SELECT-only allowlist.",
+            detail: "Only SELECT statements are permitted. Statement keyword 'DROP' is strictly forbidden."
+          },
+          {
+            title: "Backstops (Not Reached)",
+            description: "Had the validator missed it, the SQLite authorizer and the engine's read-only mode would each refuse the write.",
+            detail: "Read-only is enforced three times, independently."
+          },
+          {
+            title: "Audit Log",
+            description: "The denial, the caller's role and the query are recorded in the audit log.",
+            detail: "The hash chain lets an operator verify nothing was removed afterwards."
+          }
+        ],
+        outcome: "Blocked before reaching the database: SecurityASTViolation, only SELECT statements are permitted."
+      },
+      {
+        id: "blocked-pii-cte",
+        label: "Blocked: PII smuggled through a CTE alias",
+        input: "WITH x AS (SELECT billing_email AS e FROM customers) SELECT e FROM x",
+        status: "blocked",
+        steps: [
+          {
+            title: "Role Check",
+            description: "The analyst role may read the customers table, but not its PII columns.",
+            detail: "billing_email and stripe_customer_id are declared PII in the policy."
+          },
+          {
+            title: "Alias Resolution",
+            description: "The validator follows e back through the CTE x to customers.billing_email.",
+            detail: "Renaming a column in a CTE, view or subquery does not hide where it came from."
+          },
+          {
+            title: "PII Policy",
+            description: "The analyst role lacks allow_pii, so the query is rejected.",
+            detail: "Access denied: column 'billing_email' contains sensitive PII and requires PII access (allow_pii) for this role."
+          },
+          {
+            title: "Audit Log",
+            description: "The denied attempt is recorded with the role and the full query text.",
+            detail: "The entry records the reason, so reviewers can see exactly what the agent tried."
+          }
+        ],
+        outcome: "Blocked: the alias trick is resolved to customers.billing_email and refused for a role without PII access."
+      }
+    ]
+  },
   {
     slug: "ai-code-review-agent",
     title: "AI Code Review Agent",
     version: "v3.0.0",
     category: "Developer Tooling \xB7 Multi-Agent PR Review Platform",
     deploymentModel: "Docker Compose + Caddy TLS \xB7 GitHub Action \xB7 Stdio MCP",
-    tagline: "Deterministic-first multi-agent PR review platform with 690+ tests, 8 MCP tools, and 15 PR slash commands.",
-    summary: "Zero-token static/AST pre-scans + 3-agent CrewAI Flows crew + plain-code deterministic reconciler, durable SQLite WAL queue, 8 MCP tools, and 690+ automated tests.",
-    description: "A full-stack multi-agent pull request review platform (React 19 Workbench, FastAPI webhook gateway, CLI, reusable GitHub Action, GitLab/Bitbucket adapters, and stdio MCP server) that runs deterministic scanners and AST call-graph indexing before LLM calls, reconciles findings in plain code, and ships with 690+ automated tests across Python 3.10\u20133.13.",
+    tagline: "Deterministic-first multi-agent PR review platform with 750+ tests, 8 MCP tools, and 15 PR slash commands.",
+    summary: "Zero-token static/AST pre-scans + 3-agent CrewAI Flows crew + plain-code deterministic reconciler, durable SQLite WAL queue, 8 MCP tools, and 750+ automated tests.",
+    description: "A full-stack multi-agent pull request review platform (React 19 Workbench, FastAPI webhook gateway, CLI, reusable GitHub Action, GitLab/Bitbucket adapters, and stdio MCP server) that runs deterministic scanners and AST call-graph indexing before LLM calls, reconciles findings in plain code, and ships with 750+ automated tests across Python 3.10\u20133.13.",
     repository: codeRepository,
     image: "/assets/projects/ai-code-review-agent",
     video: "/videos/CodeReview.mp4?v=20261013",
@@ -840,10 +1049,10 @@ var projects = [
     ],
     projectType: "AI agent / workflow",
     architectureDiagram: "/assets/codereview-architecture.svg",
-    metricsBadge: { label: "CI Test Matrix", value: "690+ Passed" },
+    metricsBadge: { label: "CI Test Matrix", value: "750+ Passed" },
     evidence: [
       {
-        value: "690+",
+        value: "750+",
         label: "Automated Tests (Py 3.10\u20133.13)",
         scope: "Full unit, integration, security, and phase-gate suite running on a Python 3.10\u20133.13 CI matrix alongside Ruff, mypy, pip-audit, and Gitleaks secret scans.",
         source: `${codeRepository}#testing--quality-gates`
@@ -904,17 +1113,17 @@ var projects = [
       {
         title: "Pillar 4: 8 MCP Tools, 15 Slash Commands & Calibration",
         badge: "IDE + CI Matrix",
-        description: "Exposes 8 review tools over stdio MCP to Claude Code & Cursor, ships 15 PR slash commands with author-association RBAC across GitHub/GitLab/Bitbucket, and includes a Tricorder-style circuit breaker + 690+ tests on Python 3.10\u20133.13.",
+        description: "Exposes 8 review tools over stdio MCP to Claude Code & Cursor, ships 15 PR slash commands with author-association RBAC across GitHub/GitLab/Bitbucket, and includes a Tricorder-style circuit breaker + 750+ tests on Python 3.10\u20133.13.",
         capabilities: [
           "8 stdio MCP tools for Claude Code & Cursor",
           "15 PR slash commands with author-association RBAC",
           "GitHub Action + GitLab & Bitbucket adapters",
-          "Tricorder-style noisy-rule probation + 690+ CI matrix tests"
+          "Tricorder-style noisy-rule probation + 750+ CI matrix tests"
         ]
       }
     ],
     problem: "AI coding assistants generate clean-looking code that still slips SQL injection, plaintext password checks, hallucinated dependencies, unawaited async auth checks, and invisible Unicode tricks past basic linters. Pure-LLM reviewers add ungrounded noise without deterministic file/line evidence or cross-file call context.",
-    contribution: "Built the full platform end-to-end: zero-token deterministic pre-scan layer (Semgrep, Bandit, Ruff, custom AST constant folder, Tree-Sitter call-graph index, YAML policy engine), parallel 3-agent CrewAI Flows crew with plain-code deterministic reconciler, FastAPI gateway + durable SQLite WAL job queue with HMAC auth & orphaned-job recovery, 15 PR slash commands, 8-tool MCP server, React 19 Live Annotated Source Viewer, GitHub Action + GitLab/Bitbucket adapters, SARIF v2.1.0 export, and 690+ automated tests across Python 3.10\u20133.13.",
+    contribution: "Built the full platform end-to-end: zero-token deterministic pre-scan layer (Semgrep, Bandit, Ruff, custom AST constant folder, Tree-Sitter call-graph index, YAML policy engine), parallel 3-agent CrewAI Flows crew with plain-code deterministic reconciler, FastAPI gateway + durable SQLite WAL job queue with HMAC auth & orphaned-job recovery, 15 PR slash commands, 8-tool MCP server, React 19 Live Annotated Source Viewer, GitHub Action + GitLab/Bitbucket adapters, SARIF v2.1.0 export, and 750+ automated tests across Python 3.10\u20133.13.",
     decisions: [
       {
         title: "Run deterministic scanners first to constrain agent claims",
@@ -940,7 +1149,7 @@ var projects = [
       "The 14-case exact-line regression suite consists of synthetic seeded-defect fixtures (not a human-labelled real-world precision study); Public PR Corpus V2 adjudication is tracked separately.",
       "Posting, auto-remediation, and sandboxed test execution are off by default; the current durable queue is single-node SQLite WAL."
     ],
-    lessons: "Reliable AI developer tools spend their engineering budget on deterministic pre-scans, plain-code reconciliation, durable queues, and 690+ regression tests \u2014 treating LLMs as bounded collaborators inside verifiable guardrails.",
+    lessons: "Reliable AI developer tools spend their engineering budget on deterministic pre-scans, plain-code reconciliation, durable queues, and 750+ regression tests \u2014 treating LLMs as bounded collaborators inside verifiable guardrails.",
     scenarios: [
       {
         id: "unsafe",
@@ -1445,6 +1654,11 @@ var services = [
 ];
 var capabilities = [
   {
+    title: "Agent & MCP Security",
+    detail: "MCP \xB7 SQL AST validation \xB7 Default-deny RBAC \xB7 PII guard \xB7 Audit logs \xB7 OWASP MCP Top 10",
+    projectSlug: "mcp-secure-db"
+  },
+  {
     title: "Hybrid Retrieval & RBAC",
     detail: "ChromaDB \xB7 SQLite FTS5 \xB7 DuckDB \xB7 Cohere Rerank \xB7 Redis",
     projectSlug: "finsight"
@@ -1456,7 +1670,7 @@ var capabilities = [
   },
   {
     title: "Evals & Automated Testing",
-    detail: "RAGAS \xB7 DeepEval \xB7 780+ Pytest & CI Matrix Tests \xB7 OWASP",
+    detail: "RAGAS \xB7 DeepEval \xB7 1,300+ Pytest & CI Matrix Tests \xB7 OWASP",
     projectSlug: "ai-code-review-agent"
   },
   {
@@ -1481,7 +1695,7 @@ function getPortfolioFacts() {
     ...services.map(
       (s) => `Advisory / Consulting: ${s.title}. ${s.description} Deliverable: ${s.deliverable}.`
     ),
-    "Primary focus: Full-Stack AI Engineer and Forward-Deployed AI Engineer roles (remote/global) working directly with product and client teams to ship AI into real workflows, alongside selective technical advisory. Flagship multi-service platforms ship with Docker Compose."
+    "Primary focus: AI Engineer roles (AI agents, RAG, MCP), including Applied AI, LLM, AI Agent and Forward Deployed Engineer roles, at startups, AI-native teams, open-source companies and product teams in Pakistan (remote worldwide from UTC+5, or on-site in Lahore), alongside selective technical advisory. Flagship: mcp-secure-db, published on npm with a container image and Helm chart."
   ].join("\n");
 }
 
@@ -1497,7 +1711,7 @@ function sanitizePortfolioHistory(messages) {
 }
 function getFallbackPortfolioAnswer(question) {
   const q = question.toLowerCase();
-  const project = q.includes("finsight") ? getProject("finsight") : /code.?review|pr review|pull request|semgrep|mcp/.test(q) ? getProject("ai-code-review-agent") : q.includes("factscope") ? getProject("factscope-ai") : void 0;
+  const project = /mcp-secure-db|secure.?db|database|sql|guardrail|agent security/.test(q) ? getProject("mcp-secure-db") : q.includes("finsight") ? getProject("finsight") : /code.?review|pr review|pull request|semgrep|mcp/.test(q) ? getProject("ai-code-review-agent") : q.includes("factscope") ? getProject("factscope-ai") : void 0;
   if (project)
     return `${project.title} (${project.deploymentModel}): ${project.description} ${project.evidence.map((e) => `${e.value} ${e.label} (${e.scope})`).join(" ")} Read the [case study](/projects/${project.slug}) or [source code](${project.repository}).`;
   if (/contact|email|reach|call|resume|cv/.test(q))
@@ -1505,16 +1719,16 @@ function getFallbackPortfolioAnswer(question) {
   if (/experience|background|education|intern|university|ats|noaa/.test(q))
     return `${profile.biography} ${profile.experience}`;
   if (/role|full.?time|job|hire|service|consult|pricing|cost|work with/.test(q))
-    return `Hamza is primarily open to full-time Full-Stack AI and Forward-Deployed AI Engineer roles (remote), working directly with product and client teams, plus selective consulting in ${services.map((s) => s.title).join(", ")}. Share role details or project scope via the [contact form](/#contact) or email ${profile.email}.`;
+    return `Hamza is primarily open to full-time AI Engineer roles (AI agents, RAG, MCP), including Applied AI, LLM and Forward Deployed Engineer roles, at startups, AI-native teams, open-source companies and product teams in Pakistan (remote worldwide from UTC+5, or on-site in Lahore), plus selective consulting in ${services.map((s) => s.title).join(", ")}. Share role details or project scope via the [contact form](/#contact) or email ${profile.email}.`;
   if (/docker|deploy|live demo|host/.test(q))
     return `FinSight and AI Code Review Agent are packaged as full self-hosted Docker Compose stacks (FastAPI, vector/SQL stores, Redis, hardened containers) rather than ephemeral serverless sandboxes. You can inspect their narrated walkthroughs, interactive scenarios, and Docker Compose setups in each [case study](/#work).`;
   if (/rag|retrieval|knowledge|rbac/.test(q))
     return `FinSight enforces 3-layer RBAC (0.93 security score, zero metadata-filter violations) before hybrid RAG retrieval (ChromaDB + SQLite FTS5 RRF + Cohere reranking) and sandboxed DuckDB SQL analytics (90 automated tests, 0.84 quota-free / 0.894 RAGAS answer relevancy, < 20ms Redis cache replay). Explore the [FinSight case study](/projects/finsight).`;
   if (/agent|crew|langchain|workflow/.test(q))
-    return `The [AI Code Review Agent](/projects/ai-code-review-agent) runs zero-token Semgrep, Bandit, Ruff, and AST checks first, then a 3-agent CrewAI Flows crew merged by a plain-code reconciler, backed by 690+ tests (Python 3.10\u20133.13), 8 MCP tools, 15 RBAC PR slash commands, and SARIF 2.1.0.`;
+    return `The [AI Code Review Agent](/projects/ai-code-review-agent) runs zero-token Semgrep, Bandit, Ruff, and AST checks first, then a 3-agent CrewAI Flows crew merged by a plain-code reconciler, backed by 750+ tests (Python 3.10\u20133.13), 8 MCP tools, 15 RBAC PR slash commands, and SARIF 2.1.0.`;
   if (/stack|technolog|tools|python/.test(q))
     return `The featured platforms use ${Array.from(new Set(projects.flatMap((p) => p.stack))).join(", ")}. Each case study documents the exact architectural trade-offs.`;
-  return `${profile.name} is an AI Engineer (Full-Stack) building production Python, FastAPI, React, and LLM systems with 780+ automated tests across FinSight and AI Code Review Agent. Explore the [flagship work](/#work) or email ${profile.email}.`;
+  return `${profile.name} is an AI Engineer (Full-Stack) building production Python, FastAPI, React, and LLM systems with 1,300+ automated tests across FinSight and AI Code Review Agent. Explore the [flagship work](/#work) or email ${profile.email}.`;
 }
 
 // server/_core/systemRouter.ts
