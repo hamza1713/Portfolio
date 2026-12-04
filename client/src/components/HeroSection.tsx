@@ -69,9 +69,9 @@ export function HeroSection() {
             </p>
 
             <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white leading-[1.07]">
-              Guardrails that let AI agents{" "}
+              I build AI agents that are{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-neutral-100 to-[#64D8C3]">
-                work on real company data.
+                safe on real company data.
               </span>
             </h1>
 
@@ -147,9 +147,12 @@ export function HeroSection() {
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Container size={13} className="text-[#64D8C3]" aria-hidden="true" />
-                FastAPI · React · Evals · Docker Compose
+                Python · TypeScript · MCP · RAG · Evals
               </span>
             </div>
+            <p className="mt-3 font-mono text-xs text-neutral-400 leading-relaxed">
+              <span className="text-[#64D8C3] font-semibold">Now:</span> {profile.now}
+            </p>
           </div>
 
           {/* Right Column: Engineering Snapshot */}
@@ -214,34 +217,34 @@ export function HeroSection() {
           <dl className="grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
             <div>
               <dd className="font-display text-2xl sm:text-3xl font-bold text-white">
-                547 Tests
+                1,300+ Tests
               </dd>
               <dt className="mt-1 text-xs text-neutral-400">
-                mcp-secure-db: 6 guardrail layers, bypass &amp; red-team cases; on npm
+                Automated, across mcp-secure-db, AI Code Review Agent &amp; FinSight
               </dt>
             </div>
             <div>
               <dd className="font-display text-2xl sm:text-3xl font-bold text-[#64D8C3]">
-                90 Tests · 0.93
+                4 AI Systems
               </dd>
               <dt className="mt-1 text-xs text-neutral-400">
-                FinSight API, 3-layer RBAC (0 filter leaks) &amp; OWASP suites
+                Shipped end to end and open source: agents, RAG, text-to-SQL, MCP
               </dt>
             </div>
             <div>
               <dd className="font-display text-2xl sm:text-3xl font-bold text-white">
-                &lt; 20ms
+                0 Leaks
               </dd>
               <dt className="mt-1 text-xs text-neutral-400">
-                Role-scoped Redis replay (0.84 / 0.894 answer relevancy)
+                Across 6 roles in FinSight&apos;s RBAC security tests
               </dt>
             </div>
             <div>
               <dd className="font-display text-2xl sm:text-3xl font-bold text-white">
-                ~1M Rows
+                On npm
               </dd>
               <dt className="mt-1 text-xs text-neutral-400">
-                NOAA lightning telemetry &amp; Tableau risk map at ATS AI Lab
+                mcp-secure-db runs with one <code className="font-mono">npx</code> command
               </dt>
             </div>
           </dl>

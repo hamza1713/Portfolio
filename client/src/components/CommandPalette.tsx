@@ -317,7 +317,7 @@ export function CommandPalette() {
                     Discuss a Role or Project
                   </span>
                   <span className="cmd-item-desc">
-                    Full-time GenAI engineering roles or technical consulting
+                    Full-time AI Engineer roles or technical consulting
                   </span>
                 </div>
                 <ArrowRight size={14} className="cmd-item-arrow" />
@@ -334,7 +334,7 @@ export function CommandPalette() {
                 <div className="cmd-item-info">
                   <span className="cmd-item-title">Download Resume (PDF)</span>
                   <span className="cmd-item-desc">
-                    Hamza Ali — GenAI Application &amp; AI Systems Engineer
+                    Hamza Ali — AI Engineer · AI Agents, RAG &amp; MCP
                   </span>
                 </div>
                 <ArrowRight size={14} className="cmd-item-arrow" />

@@ -22,7 +22,7 @@ const PROJECT_META: Record<
   }
 > = {
   "mcp-secure-db": {
-    badge: "Flagship · Agent & MCP Security",
+    badge: "Flagship · Secure MCP for AI Agents",
     icon: ShieldCheck,
     highlights: [
       "Lets AI agents query a database read-only over MCP, behind 6 independent layers",

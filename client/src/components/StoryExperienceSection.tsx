@@ -6,9 +6,11 @@ import {
   GraduationCap,
   ShieldCheck,
 } from "lucide-react";
+import { Link } from "wouter";
 import {
   certifications,
   experienceTimeline,
+  journey,
   profile,
 } from "@shared/portfolio";
 
@@ -29,12 +31,35 @@ export function StoryExperienceSection() {
           <span className="text-neutral-500">]</span>
         </p>
         <h2 className="font-display text-3xl md:text-4xl xl:text-[2.6rem] font-bold tracking-tight text-white max-w-3xl">
-          Owning the whole stack from{" "}
+          Each project answered{" "}
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#64D8C3] to-[#80E5D3]">
-            retrieval to deployment.
+            the question the last one raised.
           </span>
         </h2>
       </div>
+
+      {/* Journey: how each project led to the next */}
+      <ol className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 list-none p-0">
+        {journey.map((step, i) => {
+          const last = i === journey.length - 1;
+          const body = (
+            <>
+              <p className={`font-mono text-[11px] font-semibold tracking-wider uppercase ${last ? "text-[#7cc4ff]" : "text-[#64D8C3]"}`}>
+                {step.when}
+              </p>
+              <p className="font-display text-base font-bold text-white mt-1">{step.title}</p>
+              <p className="text-sm text-neutral-400 mt-2 mb-0">{step.question}</p>
+              <p className={`text-sm font-semibold mt-0.5 mb-0 ${last ? "text-[#9cc9ff]" : "text-[#7ee2b8]"}`}>{step.answer}</p>
+            </>
+          );
+          const cls = `block h-full rounded-2xl border p-4 transition-colors ${last ? "border-[#7cc4ff]/60 bg-[#0b1a2e]" : "border-white/10 bg-[#0c1220]"} ${step.slug ? "hover:border-[#64D8C3]/60" : ""}`;
+          return (
+            <li key={step.title}>
+              {step.slug ? <Link href={`/projects/${step.slug}`} className={cls}>{body}</Link> : <div className={cls}>{body}</div>}
+            </li>
+          );
+        })}
+      </ol>
 
       {/* Split: Personal Philosophy & Story + Experience Timeline */}
       <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -50,7 +75,7 @@ export function StoryExperienceSection() {
               </h3>
             </div>
             <span className="font-mono text-[11px] text-neutral-300 border border-white/10 bg-white/[0.03] px-2.5 py-1 rounded-full">
-              Full-Stack AI
+              AI Engineer
             </span>
           </div>
 

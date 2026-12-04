@@ -92,7 +92,7 @@ export function ContactSection({ projectType }: { projectType: ProjectType }) {
             </p>
 
             <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed mt-4">
-              Open to full-time AI engineer and agent-security roles at
+              Open to full-time AI Engineer roles (agents, RAG, MCP) at
               startups, AI-native teams and open-source companies (remote
               worldwide or on-site in Lahore), plus selective consulting on
               secure MCP servers, role-aware RAG and evaluation harnesses.

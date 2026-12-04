@@ -89,7 +89,7 @@ export function ProjectInquiryForm({
         <span className="eyebrow">Role or project inquiry</span>
         <h3>Share the role, problem, or system goal.</h3>
         <p>
-          Whether you’re hiring a GenAI engineer or scoping a RAG/agent system,
+          Whether you’re hiring an AI engineer or scoping a RAG/agent system,
           a few lines of context helps me respond meaningfully.
         </p>
       </div>

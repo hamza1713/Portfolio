@@ -790,17 +790,19 @@ function enforceRateLimit(req, options) {
 // shared/portfolio.ts
 var profile = {
   name: "Hamza Ali",
-  role: "AI Engineer \xB7 Agent & MCP Security \u2014 Guardrails for AI Agents, RAG & Text-to-SQL",
-  shortRole: "AI Engineer \xB7 Agent & MCP Security",
-  headline: "Guardrails that let AI agents work on real company data.",
+  role: "AI Engineer \xB7 AI Agents, RAG & MCP",
+  shortRole: "AI Engineer \xB7 AI Agents, RAG & MCP",
+  headline: "I build AI agents that are safe to run on real company data.",
   location: "Lahore, Pakistan \xB7 Open to Remote (UTC+5)",
-  availability: "Open to AI Engineer & Agent Security Roles \xB7 Startups, AI-native teams & OSS",
+  availability: "Open to AI Engineer roles \xB7 remote worldwide or on-site in Lahore",
   email: "hamza171324@gmail.com",
   github: "https://github.com/hamza1713",
   linkedin: "https://www.linkedin.com/in/hamza-ali-ai/",
   resume: "/assets/Hamza_Ali_Resume_GenAI_Engineer.pdf",
   philosophy: "Security lives in code, not in prompts. I spend the time on the unglamorous parts: access control, fail-closed defaults, and 1,300+ tests that measure when the system is wrong.",
-  introduction: "AI engineer focused on the layer between AI agents and real company data: MCP servers, role-aware RAG and text-to-SQL, and deterministic guardrails that run before any model does. I build the whole slice, from TypeScript and FastAPI backends to React frontends and Docker/Helm deployment.",
+  introduction: "AI Engineer working end to end in Python and TypeScript: agents, RAG and text-to-SQL, plus the part most demos skip. Access control, SQL checks and PII blocking run in plain code before any model does, with tests that prove every claim.",
+  now: "adding PostgreSQL onboarding and a read-only audit console to mcp-secure-db, and contributing to the MCP ecosystem.",
+  challengeUrl: "https://github.com/hamza1713/hamza1713/issues/new?template=break-my-gateway.yml",
   biography: "AI Engineer (Python, TypeScript, FastAPI & MCP) building guardrailed AI systems since 2024: mcp-secure-db (an MCP gateway that lets AI agents query databases read-only behind 6 independent safety layers, 547 tests, published on npm), AI Code Review Agent (static analysis before a bounded 3-agent review, 8 MCP tools, 750+ tests) and FinSight (enterprise RAG + Text-to-SQL with 3-layer RBAC and 90 tests). Previously Data Science Intern at ATS AI Lab (~1M NOAA lightning telemetry records) and BS Computer Science at Abbottabad University of Science and Technology (2022\u20132026), with 4 DeepLearning.AI / Stanford certifications.",
   experience: "As an Independent AI / Full-Stack Engineer (Nov 2024 \u2013 Present), I ship complete containerized AI systems covering backend APIs, streaming React UIs, retrieval pipelines, evaluation harnesses, and CI/CD gates. Previously, during my Data Science internship at ATS AI Lab (Aug \u2013 Oct 2024), I engineered EDA and feature pipelines over ~1 million NOAA lightning-strike telemetry records (2009\u20132018), built Tableau risk heatmaps identifying Texas and the southeastern US as peak risk zones, and presented mitigation recommendations alongside Microsoft Azure ML training.",
   storyParagraphs: [
@@ -1693,7 +1695,7 @@ function getPortfolioFacts() {
     ...services.map(
       (s) => `Advisory / Consulting: ${s.title}. ${s.description} Deliverable: ${s.deliverable}.`
     ),
-    "Primary focus: AI Engineer and agent-security roles at startups, AI-native teams and open-source companies (remote worldwide from UTC+5, or on-site in Lahore), alongside selective technical advisory. Flagship: mcp-secure-db, published on npm with a container image and Helm chart."
+    "Primary focus: AI Engineer roles (AI agents, RAG, MCP), including Applied AI, LLM, AI Agent and Forward Deployed Engineer roles, at startups, AI-native teams, open-source companies and product teams in Pakistan (remote worldwide from UTC+5, or on-site in Lahore), alongside selective technical advisory. Flagship: mcp-secure-db, published on npm with a container image and Helm chart."
   ].join("\n");
 }
 
@@ -1717,7 +1719,7 @@ function getFallbackPortfolioAnswer(question) {
   if (/experience|background|education|intern|university|ats|noaa/.test(q))
     return `${profile.biography} ${profile.experience}`;
   if (/role|full.?time|job|hire|service|consult|pricing|cost|work with/.test(q))
-    return `Hamza is primarily open to full-time AI Engineer and agent-security roles at startups, AI-native teams and open-source companies (remote worldwide from UTC+5, or on-site in Lahore), plus selective consulting in ${services.map((s) => s.title).join(", ")}. Share role details or project scope via the [contact form](/#contact) or email ${profile.email}.`;
+    return `Hamza is primarily open to full-time AI Engineer roles (AI agents, RAG, MCP), including Applied AI, LLM and Forward Deployed Engineer roles, at startups, AI-native teams, open-source companies and product teams in Pakistan (remote worldwide from UTC+5, or on-site in Lahore), plus selective consulting in ${services.map((s) => s.title).join(", ")}. Share role details or project scope via the [contact form](/#contact) or email ${profile.email}.`;
   if (/docker|deploy|live demo|host/.test(q))
     return `FinSight and AI Code Review Agent are packaged as full self-hosted Docker Compose stacks (FastAPI, vector/SQL stores, Redis, hardened containers) rather than ephemeral serverless sandboxes. You can inspect their narrated walkthroughs, interactive scenarios, and Docker Compose setups in each [case study](/#work).`;
   if (/rag|retrieval|knowledge|rbac/.test(q))

@@ -1,10 +1,10 @@
 export const profile = {
   name: "Hamza Ali",
-  role: "AI Engineer · Agent & MCP Security — Guardrails for AI Agents, RAG & Text-to-SQL",
-  shortRole: "AI Engineer · Agent & MCP Security",
-  headline: "Guardrails that let AI agents work on real company data.",
+  role: "AI Engineer · AI Agents, RAG & MCP",
+  shortRole: "AI Engineer · AI Agents, RAG & MCP",
+  headline: "I build AI agents that are safe to run on real company data.",
   location: "Lahore, Pakistan · Open to Remote (UTC+5)",
-  availability: "Open to AI Engineer & Agent Security Roles · Startups, AI-native teams & OSS",
+  availability: "Open to AI Engineer roles · remote worldwide or on-site in Lahore",
   email: "hamza171324@gmail.com",
   github: "https://github.com/hamza1713",
   linkedin: "https://www.linkedin.com/in/hamza-ali-ai/",
@@ -12,7 +12,9 @@ export const profile = {
   philosophy:
     "Security lives in code, not in prompts. I spend the time on the unglamorous parts: access control, fail-closed defaults, and 1,300+ tests that measure when the system is wrong.",
   introduction:
-    "AI engineer focused on the layer between AI agents and real company data: MCP servers, role-aware RAG and text-to-SQL, and deterministic guardrails that run before any model does. I build the whole slice, from TypeScript and FastAPI backends to React frontends and Docker/Helm deployment.",
+    "AI Engineer working end to end in Python and TypeScript: agents, RAG and text-to-SQL, plus the part most demos skip. Access control, SQL checks and PII blocking run in plain code before any model does, with tests that prove every claim.",
+  now: "adding PostgreSQL onboarding and a read-only audit console to mcp-secure-db, and contributing to the MCP ecosystem.",
+  challengeUrl: "https://github.com/hamza1713/hamza1713/issues/new?template=break-my-gateway.yml",
   biography:
     "AI Engineer (Python, TypeScript, FastAPI & MCP) building guardrailed AI systems since 2024: mcp-secure-db (an MCP gateway that lets AI agents query databases read-only behind 6 independent safety layers, 547 tests, published on npm), AI Code Review Agent (static analysis before a bounded 3-agent review, 8 MCP tools, 750+ tests) and FinSight (enterprise RAG + Text-to-SQL with 3-layer RBAC and 90 tests). Previously Data Science Intern at ATS AI Lab (~1M NOAA lightning telemetry records) and BS Computer Science at Abbottabad University of Science and Technology (2022–2026), with 4 DeepLearning.AI / Stanford certifications.",
   experience:
@@ -167,14 +169,15 @@ const factscopeRepository = `${profile.github}/Factscope-AI`;
 export const experienceTimeline: ExperienceItem[] = [
   {
     id: "independent-ai-engineer",
-    role: "Independent AI / Full-Stack Engineer",
-    organization: "Self-Directed & Open-Source Production Systems",
+    role: "AI Engineer · AI Agents, RAG & MCP",
+    organization: "Independent & Open-Source AI Engineering",
     period: "Nov 2024 – Present",
     location: "Lahore, Pakistan · Remote",
     type: "industry",
     summary:
       "End-to-end engineering of full-stack LLM platforms — owning FastAPI backends, React 19 TypeScript frontends, retrieval and agent orchestration, access control, automated testing (1,300+ tests across 3 flagships), and Docker Compose deployment.",
     highlights: [
+      "Built mcp-secure-db — an MCP server that lets AI agents query databases read-only behind 6 independent guardrails (RBAC, SQL AST validation, sandboxing, PII blocking, audit logs), 547 tests, published on npm with a container image and Helm chart.",
       "Shipped FinSight — enterprise RAG + Text-to-SQL platform with 3-layer RBAC (0.93 security score, zero metadata-filter violations), hybrid ChromaDB + FTS5 + Cohere retrieval, DuckDB SQL sandbox, sub-20ms Redis cache replay, and 90 automated tests.",
       "Built AI Code Review Agent — deterministic-first multi-agent PR review platform (3-agent CrewAI Flows crew + plain-code reconciler), durable SQLite WAL webhook queue, 15 PR slash commands, 8-tool MCP server, SARIF v2.1.0, and 750+ tests across Python 3.10–3.13.",
       "Delivered Factscope AI — full-stack claim decomposition & Google Search-grounded verification platform with 3-tier quota failover across Web and Electron 36 desktop.",
@@ -254,7 +257,34 @@ export const certifications: CertificationItem[] = [
   },
 ];
 
+export const journey = [
+  { when: "2024", title: "ATS AI Lab", question: "Data science intern", answer: "~1M NOAA records", slug: null },
+  { when: "May 2026", title: "Factscope-AI", question: "LLMs make things up", answer: "→ ground every claim", slug: "factscope-ai" },
+  { when: "Jul 2026", title: "FinSight", question: "Who may see what?", answer: "→ RBAC before retrieval", slug: "finsight" },
+  { when: "Aug 2026", title: "AI Code Review Agent", question: "Don't trust the model", answer: "→ checks before the LLM", slug: "ai-code-review-agent" },
+  { when: "Nov 2026 · now", title: "mcp-secure-db", question: "Agents on real data", answer: "→ 6 guardrail layers", slug: "mcp-secure-db" },
+] as const;
+
 export const engineeringNotes: EngineeringNote[] = [
+  {
+    id: "defense-in-depth-mcp",
+    title: "One SQL Validator Isn't a Security Boundary: Six Independent Layers for AI Agents",
+    projectSlug: "mcp-secure-db",
+    projectName: "mcp-secure-db",
+    readTime: "3 min note",
+    thesis:
+      "An AI agent is an untrusted caller steered by text. Giving it database access safely takes several independent checks in plain code, each able to refuse on its own.",
+    takeaways: [
+      "Enforce read-only three times (SQL validator, database authorizer, engine read-only mode) so one parser mistake can't become a write.",
+      "Resolve aliases, CTEs and views before checking columns; otherwise `WITH x AS (SELECT billing_email AS e …)` walks past a PII rule.",
+      "Keep LLMs out of the safety path: a judge model adds cost and latency and can be prompt-injected by the very text it judges.",
+    ],
+    body: [
+      "The common shortcuts all fail the same way. A system prompt saying 'only run SELECT' is advisory, regex blocklists miss comments, quoting and CTEs, and a single validator fails open the moment the parser and the database disagree about what a query does.",
+      "mcp-secure-db puts six layers between the agent and the data: default-deny RBAC per role and per agent, SQL AST validation, a sandboxed engine with an authorizer and a hard deadline, a result check for PII and planted instructions, and budgets with a hash-chained audit log. A query reaches the database only if every layer accepts it.",
+      "Each layer has bypass, fuzz and red-team tests next to it (547 in total), and every public claim is tracked in a claims register that CI enforces. The limits are written down too: it limits what an injected agent can do, but can't stop it reading data its role is allowed to read.",
+    ],
+  },
   {
     id: "pre-llm-rbac",
     title: "Why Authorization Must Happen Before Retrieval & LLM Routing",
@@ -1372,6 +1402,6 @@ export function getPortfolioFacts() {
       s =>
         `Advisory / Consulting: ${s.title}. ${s.description} Deliverable: ${s.deliverable}.`
     ),
-    "Primary focus: AI Engineer and agent-security roles at startups, AI-native teams and open-source companies (remote worldwide from UTC+5, or on-site in Lahore), alongside selective technical advisory. Flagship: mcp-secure-db, published on npm with a container image and Helm chart.",
+    "Primary focus: AI Engineer roles (AI agents, RAG, MCP), including Applied AI, LLM, AI Agent and Forward Deployed Engineer roles, at startups, AI-native teams, open-source companies and product teams in Pakistan (remote worldwide from UTC+5, or on-site in Lahore), alongside selective technical advisory. Flagship: mcp-secure-db, published on npm with a container image and Helm chart.",
   ].join("\n");
 }

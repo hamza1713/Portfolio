@@ -90,7 +90,7 @@ test("case-study links, TOC anchors, refresh, back, and unknown URLs", async ({
   await expect(page.locator("#architecture")).toBeAttached();
   await page.goBack();
   await expect(page.locator("h1")).toContainText(
-    "AI agents work on real company data"
+    "safe on real company data"
   );
   for (const route of routes) {
     const response = await request.get(route);

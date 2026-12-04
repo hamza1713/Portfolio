@@ -32,19 +32,20 @@ export function ServicesSection({
           <span className="text-neutral-500">]</span>
         </p>
         <h2 className="font-display text-3xl md:text-4xl xl:text-[2.6rem] font-bold tracking-tight text-white max-w-3xl">
-          Open for full-stack &amp; forward-deployed AI roles{" "}
+          Open to AI Engineer roles{" "}
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#64D8C3] to-[#80E5D3]">
             &amp; selective advisory.
           </span>
         </h2>
         <p className="section-description max-w-2xl text-neutral-400">
-          Looking for a full-stack or forward-deployed AI engineering role where
-          I work directly with product and client teams to get AI into real
-          workflows — plus selective architecture &amp; evaluation engagements.
+          Looking for an AI Engineer role (AI agents, RAG, MCP), including
+          Applied AI, LLM, AI Agent and Forward Deployed Engineer roles, at
+          startups, AI-native teams, open-source companies and product teams
+          in Pakistan — plus selective architecture &amp; evaluation work.
         </p>
       </div>
 
-      {/* Primary Track: Full-Time AI Engineering & Agent Security */}
+      {/* Primary Track: Full-Time AI Engineering */}
       <div className="mt-8 rounded-3xl border border-[#64D8C3]/40 bg-gradient-to-r from-[#0c1220] via-[#0f172a] to-[#64D8C3]/10 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
         <div className="max-w-2xl">
           <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-[#64D8C3] bg-[#64D8C3]/10 border border-[#64D8C3]/30 px-3 py-1 rounded-full mb-3">

@@ -37,8 +37,8 @@ export function EngineeringNotesSection() {
         </h2>
         <p className="section-description max-w-2xl text-neutral-400">
           Short architectural notes written directly from production trade-offs
-          encountered while building FinSight, AI Code Review Agent, and
-          Factscope AI.
+          encountered while building mcp-secure-db, FinSight, AI Code Review
+          Agent, and Factscope AI.
         </p>
       </div>
 

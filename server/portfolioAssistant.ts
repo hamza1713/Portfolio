@@ -40,7 +40,7 @@ export function getFallbackPortfolioAnswer(question: string): string {
   if (/experience|background|education|intern|university|ats|noaa/.test(q))
     return `${profile.biography} ${profile.experience}`;
   if (/role|full.?time|job|hire|service|consult|pricing|cost|work with/.test(q))
-    return `Hamza is primarily open to full-time AI Engineer and agent-security roles at startups, AI-native teams and open-source companies (remote worldwide from UTC+5, or on-site in Lahore), plus selective consulting in ${services.map(s => s.title).join(", ")}. Share role details or project scope via the [contact form](/#contact) or email ${profile.email}.`;
+    return `Hamza is primarily open to full-time AI Engineer roles (AI agents, RAG, MCP), including Applied AI, LLM and Forward Deployed Engineer roles, at startups, AI-native teams, open-source companies and product teams in Pakistan (remote worldwide from UTC+5, or on-site in Lahore), plus selective consulting in ${services.map(s => s.title).join(", ")}. Share role details or project scope via the [contact form](/#contact) or email ${profile.email}.`;
   if (/docker|deploy|live demo|host/.test(q))
     return `FinSight and AI Code Review Agent are packaged as full self-hosted Docker Compose stacks (FastAPI, vector/SQL stores, Redis, hardened containers) rather than ephemeral serverless sandboxes. You can inspect their narrated walkthroughs, interactive scenarios, and Docker Compose setups in each [case study](/#work).`;
   if (/rag|retrieval|knowledge|rbac/.test(q))

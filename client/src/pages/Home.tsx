@@ -7,6 +7,7 @@ import {
 } from "@shared/portfolio";
 import { PortfolioShell } from "@/components/PortfolioShell";
 import { HeroSection } from "@/components/HeroSection";
+import { WhatIDoSection } from "@/components/WhatIDoSection";
 import { ProjectWorkSection } from "@/components/ProjectWorkSection";
 import { SystemExplorer } from "@/components/SystemExplorer";
 import { StoryExperienceSection } from "@/components/StoryExperienceSection";
@@ -197,6 +198,9 @@ export default function Home() {
     <PortfolioShell>
       {/* Hero: Clear Human Positioning + Engineering Proof Card */}
       <HeroSection />
+
+      {/* What I do: Build / Make it safe / Prove it + live challenge */}
+      <WhatIDoSection />
 
       {/* 01 // Flagship Engineering Work */}
       <ProjectWorkSection />
